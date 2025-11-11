@@ -1,0 +1,7 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<SelectDialog noDataText="No Sales Order Found" title="Select Sales Order" search="handleSearchOrder" confirm="handleValueHelpOrderClose"
+		cancel="handleValueHelpClose" multiSelect="true" showClearButton="true"
+		items="{ path : '/SalesOrderNumberSet', sorter : { path : 'Salesorder', descending : false } }">
+		<StandardListItem  selected="{selected}" title="{Salesorder}" type="Active"/>
+	</SelectDialog>
+</core:FragmentDefinition>

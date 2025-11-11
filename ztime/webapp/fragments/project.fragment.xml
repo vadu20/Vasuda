@@ -1,0 +1,153 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+>
+    <Dialog
+        resizable="true"
+        contentHeight="130%"
+        contentWidth="50%"
+        id="timeLogDialog"
+        title="Add Time Log"
+        placement="Right"
+    >
+        <content>
+            <VBox>
+                <VBox>
+                    <Label
+                        id="idProjectLabel"
+                        text="Project"
+                        required="true"
+                    />
+                    <ComboBox
+                        id="idProject"
+                        items="{path:'projModel>/'}"
+                        width="95%"
+                        
+                        editable="{=${newModel>/Flag}!=='Z'}"
+                    >
+                        <c:Item
+                            key="{projModel>Project}"
+                            text="{projModel>Project}"
+                        />
+                    </ComboBox>
+                </VBox>
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label
+                        text="Task/Issues"
+                        id="idTaskIssuesLabel"
+                        required="true"
+                    />
+                    <ComboBox
+                        id="idTask"
+                        items="{path:'taskModel>/'}"
+                        width="95%"
+                        showSecondaryValues="true"
+                        editable="{=${newModel>/Flag}!=='Z'}"
+                    >
+                        <c:ListItem
+                            additionalText="{taskModel>InputTc}"
+                            text="{taskModel>Description}"
+                        />
+                    </ComboBox>
+                    <Link
+                        id="idTaskLink"
+                        text="Enter General Log"
+                        press="onToggleInputVisibility"
+                    />
+                    <Input
+                        id="idNewTaskInput"
+                        visible="false"
+                        placeholder="Enter new Task/Issue"
+                        value="{newModel>/OtherLog}"
+                        editable="{=${newModel>/Flag}!=='Z'}"
+                    />
+                </VBox>
+                <IconTabBar>
+                    <items>
+                        <IconTabFilter text="Timesheet Information">
+                            <VBox>
+                                <VBox class="sapUiSmallMarginBottom">
+                                    <Label
+                                        text="Created Date"
+                                        required="true"
+                                    />
+                                    <DatePicker
+                                        editable="{=${newModel>/Flag}!=='Z'}"
+                                        id="idDatePicker"
+                                         maxDate="{/maxSelectableDate}"
+    change="onDateChange"
+                                        value="{path: 'newModel>/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/y' }}"
+                                    />
+                                </VBox>
+                                <VBox class="sapUiSmallMarginBottom">
+                                    <Label text="User Name" />
+                                    <Input
+                                        id="idUsername"
+                                        value="{newModel>/CreatedBy}"
+                                        editable="{=${newModel>/Flag}!=='Z'}"
+                                    />
+                                </VBox>
+                                <!-- <VBox class="sapUiSmallMarginBottom">
+                                    <Label text="Hours" required="true"/>
+                                    <Input
+                              
+                                        id="idHours"
+                                        value="{newModel>/formattedTime}"
+                                        editable="{= ${newModel>/Flag} !== 'Z' || ${newModel>/Flag} === 'X' || ${newModel>/Flag} !== 'Y'}" />
+                                </VBox> -->
+                                <VBox class="sapUiSmallMarginBottom">
+                                    <Label
+                                        text="Hours"
+                                        required="true"
+                                    />
+                                    <TimePicker
+                                        id="idHours"
+                                        valueFormat="HH:mm:ss"
+                                        displayFormat="HH:mm:ss"
+                                        change="handleChange"
+                                        support2400="false"
+                                        maskMode="{= ${/maskMode/state} ? 'On' : 'Off'}"
+                                        value="{newModel>/formattedTime}"
+                                        editable="{=${newModel>/Flag}!=='Z'}"
+                                        placeholder="Enter time in HH:mm:ss format"
+                                    />
+                                </VBox>
+                                <VBox>
+                                    <Label text="Remarks" />
+                                    <TextArea
+                                        id="idRemarks"
+                                        width="100%"
+                                        value="{newModel>/Notes}"
+                                        maxLength="50"
+                                        editable="{=${newModel>/Flag}!=='Z'}"
+                                    />
+                                </VBox>
+                            </VBox>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+            </VBox>
+        </content>
+        <buttons>
+            <Button
+                id="btnAddSave"
+                text="Add"
+                press="onADDButtonPress"
+                type="Accept"
+                visible="{= ${newModel>/Flag} !== 'Z' }"
+            />
+            <Button
+                id="idDeleteButton"
+                text="Delete"
+                press="onDeleteButtonPress"
+                type="Reject"
+                visible="{= ${newModel>/Flag} !== 'Z' }"
+            />
+            <Button
+                text="Cancel"
+                press="onDialogClose"
+                type="Reject"
+            />
+        </buttons>
+    </Dialog>
+</c:FragmentDefinition>

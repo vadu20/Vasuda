@@ -1,0 +1,258 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns="sap.ui.table"
+    xmlns:m="sap.m"
+   
+controllerName="dashboard1.controller.View1" height="100%" displayBlock="true">
+    <f:DynamicPage id="dynamicPageId" headerExpanded="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <m:Title text="Development Tracker - Dashboard"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar id="filterBar" useToolbar="false" search="onPressGo" showClearOnFB="true" clear="onPressClear">
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A1" label="RICEF ID/TASK ID">
+                                <fb:control>
+                                    <m:MultiComboBox id="TickNum" selectionFinish="onSelectTicNum" width="260px" items="{ path: 'ticketNumModel>/' }">
+                                        <core:Item key="{ticketNumModel>}" text="{ticketNumModel>}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A2" label="Description" visible="false">
+                                <fb:control>
+                                    <m:MultiComboBox id="Descrip" selectionFinish="onSelectDescrip" width="260px" items="{ path: 'desModel>/' }">
+                                        <core:Item key="{desModel>}" text="{desModel>}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A3" label="Functional Consultant">
+                                <fb:control>
+                                    <m:MultiComboBox id="FuncCons" selectionFinish="onSelectFuncCons" width="260px" items="{ path: 'funcConstModel>/' }">                                        <core:Item key="{funcConstModel>Name}" text="{funcConstModel>Name}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A4" label="Technical Consultant">
+                                <fb:control>
+                                    <m:MultiComboBox id="TechCons" selectionFinish="onSelecttechCons" width="260px" items="{ path: 'techConstModel>/' }">
+                                        <core:Item key="{techConstModel>Name}" text="{techConstModel>Name}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A5" label="Priority" visible="false">
+                                <fb:control>
+                                    <m:MultiComboBox id="Prio" selectionFinish="onSelectPrio" width="260px" items="{ path: 'prioModel>/' }">
+                                        <core:Item key="{prioModel>InputTc}" text="{prioModel>InputTc}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A6" label="Complexity" visible="false">
+                                <fb:control>
+                                    <m:MultiComboBox id="Complex" selectionFinish="onSelectComplex" width="260px" items="{ path: 'compModel>/' }">
+                                        <core:Item key="{compModel>InputTc}" text="{compModel>InputTc}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A8" label="Ticket Status" visible="false">
+                                <fb:control>
+                                    <m:MultiComboBox id="TicSts" selectionFinish="onSelectTicSts" width="260px" items="{ path: 'tickStsModel>/' }">
+                                        <core:Item key="{tickStsModel>}" text="{tickStsModel>}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="G1" groupTitle="Group1" name="A7" label="Development Status">
+                                <fb:control>
+                                    <m:MultiComboBox id="DevSts" selectionFinish="onSelectDevSts" width="260px" items="{ path: 'devStsModel>/' }">
+                                        <core:Item key="{devStsModel>InputTc}" text="{devStsModel>InputTc}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem visibleInFilterBar="true" groupName="Dev Type" groupTitle="Dev Type" name="Dev Type" label="Dev Type">
+                                <fb:control>
+                                    <m:MultiComboBox id="DevType" selectionFinish="onSelectDevType" width="260px" items="{ path: 'devTypeModel>/' }">
+                                        <core:Item key="{devTypeModel>InputTc}" text="{devTypeModel>InputTc}"/>
+                                    </m:MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                           <fb:FilterGroupItem
+                                name="Actual Starting Date"
+                                label="Actual Starting Date"
+                                groupName="actualstartdate"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                <m:DateRangeSelection
+                                    id="idDateRangeSelection"
+                                        class="DRS1"
+                                    
+                                        value="{
+                                            'type': 'sap.ui.model.type.DateInterval',
+                                            'formatOptions': {
+                                                'pattern': 'dd/MM/y'
+                                            },
+                                            'parts': [
+                                                {
+                                                    'type': 'sap.ui.model.type.Date',
+                                                    'path': '/start'
+                                                },
+                                                {
+                                                    'type': 'sap.ui.model.type.Date',
+                                                    'path': '/end'
+                                                }
+                                            ]
+                                        }"
+                                        change="onDateRangeSelectionChange"/>
+                                    </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <m:Panel height="100%" width="100%">
+                <Table id="idtable" selectionMode="Single" rows="{dashBoardModel>/}" enableCellFilter="true" rowActionCount="1" filter="filterTable" ariaLabelledBy="title" alternateRowColors="true" sort="true" visibleRowCountMode="Auto" threshold="100">
+                    <extension>
+                        <m:OverflowToolbar style="Clear">
+                            <m:Title id="title" text="Items ({oItemLenModel>/})"/>
+                            <m:ToolbarSpacer/>
+                            <m:SearchField placeholder="Filter" liveChange="onSearch" width="15rem"/>
+                            <m:Button press="onExcelExport" icon="sap-icon://excel-attachment"/>
+                        </m:OverflowToolbar>
+                    </extension>
+                    <columns>
+                        <Column width="10%" filterProperty="TicketNo" sortProperty="TicketNo">
+                            <m:Label text="RICEF ID/TASK ID"/>
+                            <template>
+                                <m:Link id="idTicketNum" text="{dashBoardModel>RICEF_ID}" press="onRowSelect" ariaHasPopup="Dialog"/>
+                            </template>
+                        </Column>
+                        <Column width="10%" filterProperty="Description">
+                            <m:Label text="Description"/>
+                            <template>
+                                <m:Text text="{dashBoardModel>Description}" wrapping="false"/>
+                            </template>
+                        </Column>
+                        <Column width="10%" filterProperty="TcType">
+                            <m:Label text="Dev Type"/>
+                            <template>
+                                <m:Text text="{dashBoardModel>TcType}" wrapping="false"/>
+                            </template>
+                        </Column>
+                        <Column width="7%" filterProperty="Module">
+                            <m:Label text="Module"/>
+                            <template>
+                                <m:Text text="{dashBoardModel>ModuleTc}" wrapping="false"/>
+                            </template>
+                        </Column>
+                        <!--    -->
+                        <Column width="auto" filterProperty="TechPs" sortProperty="TechPs">
+                            <m:Label text="Technical Consultant"/>
+                            <template>
+                                <m:ObjectStatus icon="sap-icon://supplier" text="{dashBoardModel>TechPs}"/>
+                            </template>
+                        </Column>
+                        <Column width="9%" filterProperty="ActualStartingDate" sortProperty="ActualStartingDate">
+                            <m:Label text="Actual Start Date"/>
+                            <template>
+                                <m:Text text="{path:'dashBoardModel>ActualStartingDate','type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}" wrapping="false"/>
+                            </template>
+                        </Column>
+                        <Column width="8%" filterProperty="TechPs" sortProperty="FsTargetCom">
+                            <m:Label text="Actual End Date"/>
+                            <template>
+                                <m:ObjectStatus icon="sap-icon://appointment-2" text="{dashBoardModel>ActualEndingDate}" />
+                                <!-- <m:Text text="{dashBoardModel>FsTargetCom'}"/> -->
+
+                                <m:Text text="{path:'dashBoardModel>ActualEndingDate', 'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"/>
+                            </template>
+                        </Column>
+                        <Column width="5%" filterProperty="BusnUnit" sortProperty="BusnUnit" visible="false">
+                            <m:Label text="Region"/>
+                            <template>
+                                <m:Text text="{dashBoardModel>BusnUnit}" wrapping="false"/>
+                            </template>
+                        </Column>
+                        <!--    -->
+                        <Column width="auto" filterProperty="FuncConst" sortProperty="FuncConst">
+                            <m:Label text="Functional Consultant"/>
+                            <template>
+                                <m:ObjectStatus icon="sap-icon://employee" text="{dashBoardModel>FuncConst}"/>
+                            </template>
+                        </Column>
+                        <Column width="auto" filterProperty="TechPs" sortProperty="DevTargetDate" visible="false">
+                            <m:Label text="Dev Target Com.Date" visible="false"/>
+                            <template>
+                                <!-- <m:Text text="{dashBoardModel>DevTargetDate'}"/> -->
+                                <m:ObjectStatus icon="sap-icon://appointment-2" text="{dashBoardModel>DevTargetDate}" />
+                                <m:Text text="{path:'dashBoardModel>DevTargetDate',formatOptions:{ pattern:'dd/MM/yyyy' } }"/>
+                            </template>
+                        </Column>
+                        <Column width="auto" filterProperty="Priority">
+                            <m:Label text="Priority"/>
+                            <template>
+                                <tnt:InfoLabel text="{dashBoardModel>Priority}" displayOnly="false" colorScheme="{ parts: [ {path: 'dashBoardModel>Priority'} ], formatter: '.Priority' }"/>
+                            </template>
+                        </Column>
+                        <Column width="auto" filterProperty="Complexity" visible="false">
+                            <m:Label text="Complexity"/>
+                            <template>
+                                <tnt:InfoLabel text="{dashBoardModel>Complexity}" displayOnly="false" colorScheme="{ parts: [ {path: 'dashBoardModel>Complexity'} ], formatter: '.Complexity' }"/>
+                            </template>
+                        </Column>
+                        <Column width="auto" filterProperty="Aging">
+                            <m:Label text="Aging"/>
+                            <template>
+                                <m:Link id="idage" text="{dashBoardModel>Aging}" press="onPressAge " ariaHasPopup="Dialog"/>
+                            </template>
+                        </Column>
+                        <Column width="6%" filterProperty="DefectCount" sortProperty="DefectCount">
+                            <m:Label text="Defects"/>
+                            <template>
+                                <m:Text text="{dashBoardModel>DefectCount}" wrapping="false"/>
+                            </template>
+                        </Column>
+                        <Column width="auto" filterProperty="TicketStatus" visible="false">
+                            <m:Label text="Ticket Status"/>
+                            <template>
+                                <tnt:InfoLabel text="{dashBoardModel>TicketStatus}" displayOnly="false" colorScheme="{ parts: [ {path: 'dashBoardModel>TicketStatus'} ], formatter: '.statusColor' }" />
+                            </template>
+                        </Column>
+                        <Column width="auto" filterProperty="DevStatus">
+                            <m:Label text="Development Status"/>
+                            <template>
+                                <m:Text text="{dashBoardModel>DevStatus}" wrapping="false"/>
+                            </template>
+                        </Column>
+                    </columns>
+                    <rowActionTemplate>
+                        <RowAction>
+                            <items>
+                                <RowActionItem type="Navigation" press="onRowSelect"/>
+                            </items>
+                        </RowAction>
+                    </rowActionTemplate>
+                </Table>
+            </m:Panel>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
+

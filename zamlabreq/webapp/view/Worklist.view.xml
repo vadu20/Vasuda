@@ -1,0 +1,119 @@
+<mvc:View id="_IDGenView1" controllerName="com.interplex.zamlabreq.controller.Worklist" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:table="sap.ui.table" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:fb="sap.ui.comp.filterbar" xmlns:mvc="sap.ui.core.mvc">
+    <Page id="page" title="{i18n>title}" showHeader="false" busy="{worklistView>/mainPageBusy}">
+        <content>
+            <fb:FilterBar id="idFilterBar" useToolbar="false" reset="onReset" search="onSearch" showRestoreButton="false" showClearButton="false">
+                <fb:filterGroupItems>
+                    <fb:FilterGroupItem visibleInFilterBar="true" groupName="__$INTERNAL$" name="Salesorder" label="{i18n>selectionScreen.salesOrder}">
+                        <fb:control>
+                            <MultiInput id="_IDGenInput4" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onHandleValuehelpSalesOrder" tokenUpdate="onChangeToken" showClearIcon="true" >
+                                <!-- <tokens    tokens="{ path: '/SalesOrderNumberSet', sorter: { path: 'Salesorder' } }">
+			                        <Token key="{Salesorder}" text="{Salesorder}"/>
+		                        </tokens> -->
+                            </MultiInput>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem1" groupName="__$INTERNAL$" name="Customerid" label="{i18n>selectionScreen.customerid}" partOfCurrentVariant="true" visibleInFilterBar="true">
+                        <fb:control>
+                            <Input id="Customerid" showValueHelp="true" valueHelpRequest="handleValueHelpCustomer" liveChange="onCustomerLiveChange" valueLiveUpdate="true" maxLength="10" type="Number" />
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem2" groupName="__$INTERNAL$" name="Samplecondition" label="{i18n>selectionScreen.samplecondition}" partOfCurrentVariant="true" visibleInFilterBar="false">
+                        <fb:control>
+                            <ComboBox id="_IDGenComboBox1" items="{/SampleConditionSet}">
+                                <core:ListItem id="_IDGenListItem1" key="{Conditionid}" text="{Description}" />
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem3" groupName="__$INTERNAL$" name="Createdon" label="{i18n>selectionScreen.createdon}" partOfCurrentVariant="true" mandatory="true" visibleInFilterBar="true">
+                        <fb:control>
+                            <DateRangeSelection
+                                showValueStateMessage="true"
+                                change="onUseDateChange"
+                                dateValue="{path:'worklistView>/minDate', formatter :'.formatter.dateFormatterCreate1'}"
+                                delimiter=">"
+                                displayFormat="dd-MM-yyyy"
+                                secondDateValue="{path:'worklistView>/maxDate', formatter :'.formatter.maxDate'}"
+                            />
+                            <!-- <DatePicker id="DateEnd" value="{worklistView>/endDate1}" valueFormat="yyyy-MM-dd" displayFormat="dd-MM-yyyy"/> -->
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem4" groupName="__$INTERNAL$" name="Createdby" label="{i18n>selectionScreen.createdby}" partOfCurrentVariant="true" visibleInFilterBar="true">
+                        <fb:control>
+                            <Input id="_IDGenInput1" maxLength="12" />
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem5" groupName="__$INTERNAL$" name="Jobtype" label="{i18n>selectionScreen.jobtype}" partOfCurrentVariant="true" visibleInFilterBar="false">
+                        <fb:control>
+                            <Input id="ReqInits" value="{worklistView>/userId}" change="onReqInitsChange" maxLength="14" />
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem6" groupName="__$INTERNAL$" name="Jobid" label="{i18n>selectionScreen.jobid}" partOfCurrentVariant="true" visibleInFilterBar="true">
+                        <fb:control>
+                            <Input id="_IDGenInput2" maxLength="10" />
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem id="_IDGenFilterGroupItem7" groupName="__$INTERNAL$" name="Custpo" label="{i18n>selectionScreen.custpo}" partOfCurrentVariant="true" visibleInFilterBar="false">
+                        <fb:control>
+                            <Input id="_IDGenInput3" maxLength="10" />
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                </fb:filterGroupItems>
+            </fb:FilterBar>
+            <ObjectStatus class="objText" id="_IDGenObjectStatus1" text="{worklistView>/customerName}" state="{worklistView>/customerState}" visible="{= ${worklistView>/customerName} !== '' }" />
+            <Table
+                id="reqeustForm"
+                width="auto"
+                noDataText="{worklistView>/tableNoDataText}"
+                busyIndicatorDelay="{worklistView>/tableBusyDelay}"
+                growing="true"
+                growingScrollToLoad="false"
+                growingThreshold="50"
+                updateFinished="onUpdateFinished"
+                alternateRowColors="true"
+                mode="MultiSelect"
+                showSeparators="Inner"
+                showUnread="true"
+                includeItemInSelection="false"
+                columns="{ColumnsModel>/}"
+                sticky="ColumnHeaders,HeaderToolbar"
+                selectionChange="onSelectionChange"
+                class="sapUiTinyMargin"
+                
+            >
+              
+                <columns>
+                    <Column id="_IDGenColumn1" mergeDuplicates="{ColumnsModel>mergeDuplicates}">
+                        <HBox id="_IDGenHBox1" alignItems="Start" width="auto">
+                            <Button id="_IDGenLink1" text="{ColumnsModel>colDes}" emphasized="true" press="handleColumnFilterOpen" wrapping="{= ${ColumnsModel>filterValue} !== '' }"/>
+                            <core:Icon id="_IDGenIcon1" src="sap-icon://filter" hoverColor="#FF5733" visible="{= ${ColumnsModel>filterValue} !== '' }" press="handleColumnFilterOpen" />
+                            <core:Icon id="_IDGenIcon2" src="{ColumnsModel>sortIcon}" visible="{= ${ColumnsModel>sorted} !== '' }" hoverColor="#FF5733"  press="handleColumnFilterOpen" />
+                        </HBox>
+                        
+                    </Column>
+                 
+                </columns>
+                <headerToolbar>
+                    <Toolbar id="_IDGenToolbar1">
+                        <Title id="tableHeader" text="{worklistView>/worklistTableTitle}" />
+                        <Button id="_IDGenButton1" icon="sap-icon://add" text="{i18n>createSalesOrder}" tooltip="{i18n>createSalesOrder}" press=".onSalesDetails" enabled="{worklistView>/createSalesOrder}" type="Emphasized" />
+                        <core:Icon id="_IDGenIcon3" src="sap-icon://resize-horizontal" useIconTooltip="false" />
+                        <Button id="_IDGenButton2" icon="sap-icon://add" text="{i18n>createRequest}" tooltip="Create New Request" press=".onCreate" type="Emphasized" />
+                        <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                        <!-- <Button icon="sap-icon://action-settings" press="onPersoButtonPressed"> -->
+                        <!-- 	<layoutData> -->
+                        <!-- 		<OverflowToolbarLayoutData priority="NeverOverflow"/> -->
+                        <!-- 	</layoutData> -->
+                        <!-- </Button> -->
+                        <!-- <Button icon="sap-icon://settings" tooltip="Column Selection" press=".onCreate" type="Emphasized"/> -->
+                    </Toolbar>
+                </headerToolbar>
+            </Table>
+        </content>
+        <footer>
+            <Toolbar id="_IDGenToolbar2">
+                <Button id="_IDGenButton3" icon="sap-icon://alert" text="{= ${message>/}.length }" visible="{= ${message>/}.length > 0 }" type="Emphasized" press="onMessagePopoverPress" />
+                <ToolbarSpacer id="_IDGenToolbarSpacer2" />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

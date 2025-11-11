@@ -1,0 +1,165 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    controllerName="time.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+>
+    <f:DynamicPage showFooter="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox>
+                        <Button
+                        class="onNxt"
+                            icon="sap-icon://navigation-left-arrow"
+                            press="onPreviousWeekPress"
+                            tooltip="Previous Week"
+                        />
+                        <Text
+                            id="dateRangeText"
+                            text="{
+    parts: [
+      { path: 'lopUpdateModel>/startDate' },
+      { path: 'lopUpdateModel>/endDate' }
+    ],
+    formatter: '.formatDateRange'
+  }"
+                            wrapping="false"
+                        />
+                        <Button
+                        class="onprevious"
+                            icon="sap-icon://navigation-right-arrow"
+                            press="onNextWeekPress"
+                            tooltip="Next Week"
+                        />
+                    </HBox>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar
+                        showFilterConfiguration="false"
+                        showGoButton="false"
+                    >
+                        <VBox>
+                            <items>
+                                <!-- <Label text="Planned Working Time" />
+                                <Text
+                                    text="{lopUpdateModel>/plannedWorkingTime}"
+                                /> -->
+                                <Label text="Planned Working Time" />
+                                <ObjectStatus
+                                    text="{lopUpdateModel>/plannedWorkingTime}"
+                                    state="{path: 'lopUpdateModel>/plannedWorkingTime', formatter: '.getTimeColor'}"
+                                />
+                            </items>
+                        </VBox>
+                        <VBox>
+                            <items>
+                                <!-- <Label text="Recorded Working Time" />
+                                <Text
+                                    text="{lopUpdateModel>/totalWorkingTime}"
+                                    liveChange="onRecordedTimeChange"
+                                /> -->
+                                <Label text="Recorded Working Time" />
+                                <ObjectStatus
+                                    text="{lopUpdateModel>/totalWorkingTime}"
+                                    liveChange="onRecordedTimeChange"
+                                    state="{path: 'lopUpdateModel>/totalWorkingTime', formatter: '.getTimeColor'}"
+                                />
+                            </items>
+                        </VBox>
+                        <HBox>
+                            <VBox>
+                                <items>
+                                    <Label text="Status" />
+
+                                    <!-- <Text text="{lopUpdateModel>/status}"></Text> -->
+                                    <!-- <Text
+                                        text="{path: 'lopUpdateModel>/status'}"
+                                        class="{path: 'yourModel>/status', formatter: '.formatStatus'}"
+                                    /> -->
+                                    <ObjectStatus
+                                        text="{lopUpdateModel>/status}"
+                                        state="{path: 'lopUpdateModel>/status', formatter: '.getStatusColor'}"
+                                    />
+                                </items>
+                            </VBox>
+                        </HBox>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table
+                alternateRowColors="true"
+                items="{lopUpdateModel>/days}"
+                id="timelog"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Label
+                            text="Days ({= ${lopUpdateModel>/days}.length})"
+                        />
+                        <ToolbarSpacer />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="Day" />
+                    </Column>
+                    <Column>
+                        <Text text="Planned Time" />
+                    </Column>
+                    <Column>
+                        <Text text="Recorded Time" />
+                    </Column>
+                    <Column>
+                        <Text text="Recordings" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        type="Navigation"
+                        press="onTimelog"
+                    >
+                        <cells>
+                            <Text text="{lopUpdateModel>day}" />
+                            <!-- <Text text="{lopUpdateModel>plannedTime}" /> -->
+                            <ObjectStatus
+                                text="{lopUpdateModel>plannedTime}"
+                                state="{path: 'lopUpdateModel>plannedTime', formatter: '.getRecordedTimeColor'}"
+                            />
+                            <!-- <Text text="{lopUpdateModel>recordedTime}" /> -->
+                            <ObjectStatus
+                                text="{lopUpdateModel>recordedTime}"
+                                state="{path: 'lopUpdateModel>recordedTime', formatter: '.getRecordedTimeColor'}"
+                            />
+                            <!-- <Text text="{lopUpdateModel>recordedWorkingTime}" /> -->
+                            <ObjectStatus
+                                text="{lopUpdateModel>recordedWorkingTime}"
+                                state="{path: 'lopUpdateModel>recordedWorkingTime', formatter: '.getRecordedTimeColor'}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+        <f:footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    id="idSubmit"
+                    text="Submit"
+                    press="onSubmit"
+                    visible="{= ${lopUpdateModel>/status} === 'Pending' }"
+                />
+            </Toolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

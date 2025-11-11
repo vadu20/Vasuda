@@ -1,0 +1,29 @@
+.project{
+    margin-right: 20px; 
+}
+#idProject{
+    /* margin-right: 20px;  */
+    margin-left: 10px;
+}
+#idTask{
+    margin-left: 10px;
+}
+#idProjectLabel{
+    margin-left: 10px;
+}
+#idTaskIssuesLabel{
+    margin-left: 10px;
+}
+#idTaskLink{
+    margin-left: 10px;
+}
+#idNewTaskInput{
+    margin-left: 10px;
+}
+.onprevious{
+    margin-left: 10px;
+}
+.onNxt{
+    margin-right: 10px;
+}
+  

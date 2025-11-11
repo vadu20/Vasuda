@@ -1,0 +1,23 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<Dialog
+    id="idMRNDialog"
+    title="Select Material Requisition Note"
+    stretchOnPhone="true">
+    <Table >
+    <columns>
+    <Column >
+    <Text text=""></Text>
+    </Column>
+    </columns>
+    <items>
+    <ColumnListItem >
+    <cells>
+    <Text text=""></Text>
+    </cells>
+    </ColumnListItem>
+    </items>
+    </Table>
+    </Dialog>
+</core:FragmentDefinition>

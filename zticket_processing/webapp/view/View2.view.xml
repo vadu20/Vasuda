@@ -1,0 +1,1111 @@
+<mvc:View
+    controllerName="ztpr.zticketprocessing.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    xmlns:s="sap.suite.ui.commons"
+    xmlns:goals="sap.uxap.sample.SharedBlocks.goals"
+    xmlns:u="sap.uxap"
+    xmlns:t="sap.ui.table"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+>
+    <App id="app">
+        <pages>
+            <Page
+                id="page"
+                title="{=${appView>/visible} === true ? 'Development Tracker - Manage': 'Development Tracker - Create'}"
+                showNavButton="true"
+                navButtonPress="backpage"
+            >
+                <content>
+                    <ObjectHeader
+                        visible="{appView>/visible}"
+                        icon="sap-icon://employee"
+                        iconDensityAware="true"
+                        iconAlt="Denise Smith"
+                        imageShape="Square"
+                        responsive="true"
+                        title="Creator: {datamodel2>/CreatedBy}"
+                        number="AGING: {globalModel>/ticketage}"
+                        intro="RICEF ID:{datamodel2>/RICEF_ID}"
+                        backgroundDesign="Solid"
+                    >
+                        <ObjectAttribute
+                            id="headerID"
+                            title="{path: 'datamodel2>/TcType'}"
+                            text="{datamodel2>/TcStatus}"
+                        />
+                    </ObjectHeader>
+                    <IconTabBar
+                        id="idIconTabBar"
+                        select="onFilterSelect"
+                        class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+                    >
+                        <items>
+                            <IconTabFilter
+                                icon="sap-icon://form"
+                                iconColor="Positive"
+                                text="Details"
+                                key="Details"
+                            >
+                                <VBox class="sapUiSmallMargin">
+                                    <f:SimpleForm
+                                        id="SimpleFormChange480_Trial"
+                                        editable="true"
+                                        layout="ResponsiveGridLayout"
+                                        labelSpanXL="4"
+                                        labelSpanL="4"
+                                        labelSpanM="4"
+                                        labelSpanS="12"
+                                        adjustLabelSpan="false"
+                                        emptySpanXL="0"
+                                        emptySpanL="0"
+                                        emptySpanM="0"
+                                        emptySpanS="0"
+                                        columnsXL="3"
+                                        columnsL="2"
+                                        columnsM="2"
+                                        singleContainerFullSize="false"
+                                    >
+                                        <f:content>
+                                            <core:Title
+                                                text="Ticket Reference"
+                                            />
+                                            <Label
+                                                text="RICEF ID/Task ID"
+            
+                                                required="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? true : false || ${datamodel2>/Flag}==='X'||${datamodel2>/Flag}==='Y'||${datamodel2>/Flag}==='Y'}"
+                                                
+                                            />
+                                            <Input
+                                            value="{datamodel2>/RICEF_ID}"
+                                                id="ricefID"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                                maxLength="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? 60 : 20 }"
+                                            />
+                                            <!-- <Label
+                                            text="RICEF ID/Task ID"
+                                            required="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? true : false || ${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag} === 'Y'}"
+                                        />
+                                        
+                                     
+                                    <Input
+    value="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? ${datamodel2>/RICEF_ID} + ' ' + ${datamodel2>/TechPs} : '' +${datamodel2>/RICEF_ID}}"
+    id="ricefID"
+    editable="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? false : (${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag} !== 'Z' || ${datamodel2>/Flag} === 'Y') }"
+
+    maxLength="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? 60 : 20 }"
+/> -->
+
+                                    
+                                        
+
+                                            <Label text="Charm ID" />
+                                            <Input
+                              
+                                            value="{datamodel2>/CHARM_ID}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                            />
+                                            <Label
+                                                text="Description"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Input
+                                                id="desc"
+                                                width="100%"
+                                                value="{datamodel2>/Description}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z' ||${datamodel2>/Flag}==='Y'}"
+                                                maxLength="126"
+                                            />
+                                            <Label
+                                                text="Dev Type"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="tickettyep"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/TcType}"
+                                                items="{
+                path:'tickettyep>/',
+                templateShareable:false
+            }"
+                                                change="onDevTypeChange"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z' ||${datamodel2>/Flag}==='Y'}"
+                                            >
+                                                <core:Item
+                                                    text="{tickettyep>InputTc}"
+                                                    key="{tickettyep>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                text="Project Name"
+                                                id="projId"
+                                                required="true"
+                                                visible="{= ${datamodel2>/TcType} === 'Project' }"
+                                            />
+                                            <Input
+                                                value="{datamodel2>/ProjectName}"
+                                                id="projectInputId"
+                                                visible="{= ${datamodel2>/TcType} === 'Project' }"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            />
+                                            <Label
+                                                text="Module"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="idmodule"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/ModuleTc}"
+                                                items="{
+						 path:'modulemodel>/',
+						 templateShareable:false
+						 }"
+                                                change="Get_BenifitType"
+                                                editable="{=${datamodel2>/Flag} ==='X' ||${datamodel2>/Flag}!=='Z'|| ${datamodel2>/Flag}==='Y'}"
+                                            >
+                                                <core:Item
+                                                    text="{modulemodel>InputTc}"
+                                                    key="{modulemodel>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                id="regionLabel"
+                                                text="Region"
+                                                required="{= ${datamodel2>/TcType} === 'Change Request' || ${datamodel2>/TcType} === 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="Region"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/BusnUnit}"
+                                                items="{
+                path:'regionModel>/',
+                templateShareable:false
+            }"
+         
+                                                change="onBUSelect"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                            >
+                                                <core:Item
+                                                    text="{regionModel>InputTc}"
+                                                    key="{regionModel>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                text="Tech Asst Queue Date"
+                                            />
+                                            <DatePicker
+                                                value="{path: 'datamodel2>/FsTcCre',	'type': 'sap.ui.model.type.Date',
+                            'formatOptions': {
+                                'pattern': 'dd/MM/y'
+                            }}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                            />
+                                            <Label text="FS Description" />
+                                            <Input
+                                                value="{datamodel2>/FsDes}"
+                                                maxLength="80"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                            />
+                                            <Label
+                                            text="FSD Walkthrough Date"
+                                        />
+                                            <DatePicker
+                                            id="fsdate"
+                                            value="{path:'datamodel2>/FsReceDate',	'type': 'sap.ui.model.type.Date',
+                    'formatOptions': {
+                        'pattern': 'dd/MM/y'
+                    }}"
+                                            editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                        />
+                                            <Label
+                                                text="FS Reference"
+                                                visible="false"
+                                            />
+                                            <Input
+                                                value="{datamodel2>/FsTcRef}"
+                                                maxLength="80"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                                visible="false"
+                                            />
+                                            <Label text="Dependent CR" />
+                                            <Input
+                                                value="{datamodel2>/DependentCR}"
+                                                id="dependentCR"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            />
+                                            <core:Title
+                                                text="Development Details"
+                                            />
+                                            <Label
+                                                text="System Details"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="sysdel"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/SysDetails}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                                items="{
+						 path:'sysDetailModel>/',
+						 templateShareable:false
+						 }"
+                                                change="onRICEFTypeChange"
+                                            >
+                                                <core:Item
+                                                    text="{sysDetailModel>InputTc}"
+                                                    key="{sysDetailModel>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                text="RICEF Type"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="devtype"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/DevType}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                                items="{
+						 path:'devtypemodel>/',
+						 templateShareable:false
+						 }"
+                                                change="onRICEFTypeChange"
+                                            >
+                                                <core:Item
+                                                    text="{devtypemodel>InputTc}"
+                                                    key="{devtypemodel>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                text="Other RICEF Type"
+                                                id="otherRicefLabel"
+                                                visible="{= ${datamodel2>/DevType} === 'Others' }"
+                                                required="true"
+                                            />
+                                            <Input
+                                                id="otherRicefInput"
+                                                value="{datamodel2>/OtherType}"
+                                                visible="{= ${datamodel2>/DevType} === 'Others' }"
+                                            />
+                                            <Label
+                                            text="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? 'Leave Status' : 'RICEF Status'}"
+                                                required="true"
+                                            />
+                                            <Select
+                                                id="devsts"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/DevStatus}"
+                                                items="{
+						 path:'devstatusmodel>/',
+						 templateShareable:false
+						 }"
+                       
+                                                change="onRICEFTypeChange"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            >
+                                                <core:Item
+                                                    text="{devstatusmodel>InputTc}"
+                                                    key="{devstatusmodel>InputTc}"
+                                                />
+                                            </Select>
+                                            <!-- <Label text="Leave Status"  required="{= ${datamodel2>/TcType} === 'Leave/Vacation' ? true : false}"/>
+                                            <Select
+                                            id="levsts"
+                                            forceSelection="false"
+                                            selectedKey="{datamodel2>/LeaveStatus}"
+                                            items="{
+                     path:'LeavestsModel>/',
+                     templateShareable:false
+                     }"
+                     visible="{= ${datamodel2>/TcType} === 'Leave/Vacation' }"
+                                         
+                                        >
+                                            <core:Item
+                                                text="{LeavestsModel>InputTc}"
+                                                key="{Leavestodel>InputTc}"
+                                            />
+                                        </Select> -->
+
+                                            <Label
+                                                text="Planned Starting Date"
+                                                
+                                            />
+                                            <DatePicker
+                                                id="planstartdate"
+                                                value="{path:'datamodel2>/PlannedStartingDate',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                        editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z' ||${datamodel2>/Flag}==='Y'}"
+                                               
+                                            />
+                                            <Label
+                                                text="Planned Ending Date"
+                                               
+                                            />
+                                            <DatePicker
+                                                id="planenddate"
+                                                value="{path:'datamodel2>/PlannedEndingDate',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                        editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z' ||${datamodel2>/Flag}==='Y'}"
+                                               
+                                            />
+                                            
+                                            <Label
+                                                text="Actual Starting Date"
+                                                required="true"
+                                            />
+                                            <DatePicker
+                                                id="actualstartdate"
+                                                value="{path:'datamodel2>/ActualStartingDate',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                                change="onDateChange"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            />
+                                            <Label text="Actual Ending Date"
+                                            required="true" />
+                                            <DatePicker
+                                                id="actualenddate"
+                                                value="{path:'datamodel2>/ActualEndingDate',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                                change="onDateChange"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            />
+                                            <Label text="MD Efforts" />
+                                            <Input
+                                                id="mdEfforts"
+                                                value="{datamodel2>/MDEfforts}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            />
+                                            <Label
+                                                text="RICEF ID/Task Creation Date
+                                                "
+                                            />
+                                            <DatePicker
+                                                value="{path:'datamodel2>/TcCreate',	'type': 'sap.ui.model.type.Date',
+					'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                            />
+                                            <Label
+                                                text="Ticket Creation Time"
+                                            />
+                                            <Input
+                                                value="{path:'datamodel2>/TcTime', type: 'sap.ui.model.odata.type.Time'}"
+                                                visible="{=${datamodel2>/TcTime} ==='X'}"
+                                                editable="{=${datamodel2>/Flag}==='Z'}"
+                                            />
+                                            <Label
+                                                text="Ticket Expected Completion Date"
+                                            />
+                                            <DatePicker
+                                                value="{path:'datamodel2>/FsTargetCom',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            />
+                                            <Label
+                                                text="Priority"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="prioritys"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/Priority}"
+                                                items="{
+						 path:'prioritymodel>/',
+						 templateShareable:false
+						 
+						 }"
+                                                change="Get_BenifitType"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                            >
+                                                <core:Item
+                                                    text="{prioritymodel>InputTc}"
+                                                    key="{prioritymodel>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                text="Complexity"
+                                                required="{= ${datamodel2>/TcType} !== 'Leave/Vacation' ? true : false}"
+                                            />
+                                            <Select
+                                                id="complex"
+                                                forceSelection="false"
+                                                selectedKey="{datamodel2>/Complexity}"
+                                                items="{
+						 path:'complexmodel>/',
+						 templateShareable:false
+						 }"
+                                                change="Get_BenifitType"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'||${datamodel2>/Flag}==='Y'}"
+                                            >
+                                                <core:Item
+                                                    text="{complexmodel>InputTc}"
+                                                    key="{complexmodel>InputTc}"
+                                                />
+                                            </Select>
+                                            <Label
+                                                text="Code Review Date"
+                                                visible="{=${datamodel2>/CrHide} === 'X'}"
+                                            />
+                                            <DatePicker
+                                                id="fswdate"
+                                                visible="{=${datamodel2>/CrHide} === 'X'}"
+                                                editable="{${datamodel2>/Flag}==='Z'}"
+                                                value="{path:'datamodel2>/CrDate',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                            />
+                                            <Label
+                                                text="Code Review Time"
+                                                visible="{=${datamodel2>/CrHide} === 'X'}"
+                                            />
+                                            <Input
+                                                editable="{${datamodel2>/Flag}!=='Z'}"
+                                                value="{path:'datamodel2>/CrTime', type: 'sap.ui.model.odata.type.Time'}"
+                                                visible="{=${datamodel2>/CrHide} === 'X'}"
+                                            />
+                                            <core:Title
+                                                text="Requester Details"
+                                            />
+                                            <Label
+                                                text="Functional Consultant"
+                                                required="true"
+                                            />
+                                            <Input
+                                                id="functional"
+                                                valueHelpRequest="functional_details"
+                                                showValueHelp="true"
+                                                showSuggestion="true"
+                                                change="onFuncConsul"
+                                                liveChange="onLiveChgeFunc"
+                                                value="{datamodel2>/FuncConst}"
+                                                editable="{=${datamodel2>/Flag} === 'X' || ${datamodel2>/Flag}!=='Z'}"
+                                                suggestionItems="{fuctUserModel>/}"
+                                            >
+                                                <suggestionItems>
+                                                    <core:ListItem
+                                                        text="{fuctUserModel>Name}"
+                                                        additionalText="{fuctUserModel>InputTc}"
+                                                        key="{fuctUserModel>InputTc}"
+                                                    />
+                                                </suggestionItems>
+                                            </Input>
+                                            <Label
+                                                text="Technical Consultant"
+                                                required="true"
+                                            />
+                                          
+                                            <Input
+                                            width="100%"
+                                                id="technical"
+                                                valueHelpRequest="technical_details"
+                                                showValueHelp="true"
+                                                showSuggestion="true"
+                                                change="onTech" 
+                                                liveChange="onLiveChgeTech"
+                                                value="{datamodel2>/TechPs}"
+                                                editable="{=${datamodel2>/Flag} ==='X' || ${datamodel2>/AddFlag} ==='XT'}"
+                                                suggestionItems="{techUserModel>/}"
+                                            >
+                                                <suggestionItems>
+                                                    <core:ListItem
+                                                        text="{techUserModel>Name}"
+                                                        additionalText="{techUserModel>InputTc}"
+                                                        key="{techUserModel>InputTc}"
+                                                    />
+                                                </suggestionItems>
+                                            </Input>
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </VBox>
+                            </IconTabFilter>
+                            <IconTabFilter
+                                icon="sap-icon://hr-approval"
+                                iconColor="Critical"
+                                id="idTeams"
+                                text="Teams"
+                                key="Teams"
+                            >
+                                <VBox class="sapUiSmallMargin">
+                                    <f:SimpleForm
+                                        id="SimpleFormDisplay3545"
+                                        editable="true"
+                                        layout="ResponsiveGridLayout"
+                                        title="Teams"
+                                        labelSpanXL="3"
+                                        labelSpanL="3"
+                                        labelSpanM="3"
+                                        labelSpanS="12"
+                                        adjustLabelSpan="false"
+                                        emptySpanXL="4"
+                                        emptySpanL="4"
+                                        emptySpanM="4"
+                                        emptySpanS="0"
+                                        columnsXL="1"
+                                        columnsL="1"
+                                        columnsM="1"
+                                        singleContainerFullSize="false"
+                                    >
+                                        <f:content>
+                                            <Label
+                                                design="Bold"
+                                                text="Technical Consulatnt"
+                                            />
+                                            <Input
+                                                width="50%"
+                                                valueHelpRequest="technical_Team"
+                                                showValueHelp="false"
+                                                value="{datamodel2>/TechPs}"
+                                                editable="true"
+                                            />
+                                            <Label
+                                                design="Bold"
+                                                text="FT By"
+                                               
+                                            />
+                                            <Input
+                                                id="idUtby"
+                                                width="50%"
+                                                valueHelpRequest="UT_Team"
+                                                showValueHelp="true"
+                                                showSuggestion="true"
+                                                suggestionItems="{utUserModel>/}"
+                                                liveChange="onLiveChgeUt"
+                                                value="{datamodel2>/FuncConst}"
+                                                change="onUTBy"
+                                            >
+                                                <!-- editable="{=${datamodel2>/Flag} ==='S' || ${datamodel2>/Flag} ==='X'}" -->
+                                                <suggestionItems>
+                                                    <!-- <core:Item text="{usermodel>InputTc}"/> -->
+                                                    <core:ListItem
+                                                        text="{utUserModel>Name}"
+                                                        additionalText="{utUserModel>InputTc}"
+                                                        key="{utUserModel>InputTc}"
+                                                    />
+                                                </suggestionItems>
+                                            </Input>
+                                            <Label
+                                                design="Bold"
+                                                text="Functional Consultant"
+                                            />
+                                            <Input
+                                                width="50%"
+                                                valueHelpRequest="Functional_Consultant"
+                                                showValueHelp="false"
+                                                value="{datamodel2>/FuncConst}"
+                                                editable="true"
+                                            />
+                                            <Label
+                                                design="Bold"
+                                                text="UAT By"
+                                            />
+                                            <Input
+                                                id="idUAt"
+                                                value="{datamodel2>/UatTester}"
+                                                width="50%"
+                                                editable="{=${datamodel2>/Flag} ==='X'||${datamodel2>/Flag}==='Y'||${datamodel2>/Flag}!=='Z'}"
+                                                maxLength="39"
+                                            />
+                                            <Label
+                                                design="Bold"
+                                                text=" UAT Email-ID"
+                                            />
+                                            <Input
+                                                type="Email"
+                                                id="UATEmail"
+                                                value="{datamodel2>/UatMail}"
+                                                width="50%"
+                                                editable="{=${datamodel2>/Flag} ==='X'||${datamodel2>/Flag}==='Y'||${datamodel2>/Flag}!=='Z'}"
+                                                maxLength="240"
+                                            />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </VBox>
+                            </IconTabFilter>
+                            <IconTabFilter
+                                icon="sap-icon://attachment"
+                                iconColor="Negative"
+                                text="Attachments"
+                                key="attachments"
+                            >
+                                <Table
+                                    id="files"
+                                    growing="true"
+                                    sticky="ColumnHeaders"
+                                    inset="true"
+                                    items="{dashboard>/UploadedAttachment}"
+                                >
+                                    <headerToolbar>
+                                        <OverflowToolbar class="MTB">
+                                            <Title text="Attachments" />
+                                            <ToolbarSpacer />
+                                            <Button
+                                                icon="sap-icon://add"
+                                                press="add_attachment"
+                                                type="Emphasized"
+                                                visible="{= (${datamodel2>/Flag} ==='Y') || (${datamodel2>/Flag} ==='X') || (${datamodel2>/Flag} ==='Y2')}"
+                                            />
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column class="dashboard">
+                                            <Label text="File Name" />
+                                        </Column>
+                                        <Column>
+                                            <Label text="File Type" />
+                                        </Column>
+                                        <Column>
+                                            <Label text="Uploaded Date" />
+                                        </Column>
+                                        <Column
+                                            class="Content"
+                                            width="60px"
+                                        >
+                                            <Label text="" />
+                                        </Column>
+                                        <Column
+                                            class="Content"
+                                            width="60px"
+                                        >
+                                            <Label text="" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem class="dashbord">
+                                            <Text text="{dashboard>Filename}" />
+                                            <Text text="{dashboard>Type}" />
+                                            <HBox>
+                                                <core:Icon
+                                                    src="sap-icon://appointment-2"
+                                                    color="#3181c7"
+                                                    class="myCustomIconSpacing"
+                                                />
+                                                <Text
+                                                    text="{path:'dashboard>Datestamp','type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                                />
+                                            </HBox>
+                                            <Button
+                                                icon="sap-icon://download"
+                                                visible="true"
+                                                press="onFiledataDownload"
+                                                type="Transparent"
+                                            />
+                                            <Button
+                                                icon="sap-icon://delete"
+                                                id="idDelFile"
+                                                visible="{dashboard>isCreated}"
+                                                press="onFileDelete"
+                                                enabled="{
+												parts: [
+													'dashboard>__metadata'
+												],
+												formatter: '.fnEnableDel'
+											}"
+                                                type="Transparent"
+                                            />
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </IconTabFilter>
+                            <IconTabFilter
+                                icon="sap-icon://history"
+                                iconColor="Critical"
+                                text="History Log"
+                                key="Approve"
+                                id="historyTab"
+                            >
+                                <Table
+                                    id="log"
+                                    items="{historylog>/}"
+                                    growing="true"
+                                    sticky="ColumnHeaders"
+                                    alternateRowColors="true"
+                                >
+                                    <!-- insent="true" -->
+                                    <headerToolbar>
+                                        <OverflowToolbar>
+                                            <Label
+                                                design="Bold"
+                                                text="Items ({= ${historylog>/}.length})"
+                                            />
+                                            <ToolbarSpacer />
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                            mergeDuplicates="true"
+                                        >
+                                            <Label text="RICEF ID" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                            mergeDuplicates="true"
+                                            visible="false"
+                                        >
+                                            <Label
+                                                text="Status"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label
+                                                text="Action By"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                            mergeDuplicates="true"
+                                        >
+                                            <Label text="Date" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                            mergeDuplicates="true"
+                                        >
+                                            <Label text="Time" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label text="Aging" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label text="Field Name" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label text="Old Value" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label text="New Value" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label
+                                                text="Remarks"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <tnt:InfoLabel
+                                                id="il6"
+                                                text="{historylog>RICEF_ID}"
+                                                colorScheme="6"
+                                            />
+                                            <Text
+                                                text="{historylog>TicketStatus}"
+                                            />
+                                            <tnt:InfoLabel
+                                                id="il8"
+                                                text="{historylog>ActionBy}"
+                                                displayOnly="false"
+                                                colorScheme="{ parts: [ {path: 'historylog>ActionBy'} ], formatter: '.actionBy' }"
+                                            />
+                                            <Text
+                                                text="{path:'historylog>DateTc','type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}"
+                                            />
+                                            <Text
+                                                text="{historylog>formattedTime}"
+                                            />
+                                            <Label
+                                                text="{historylog>Aging}"
+                                                design="Bold"
+                                            />
+                                            <Text
+                                                text="{historylog>ColumnName}"
+                                            />
+                                            <Text
+                                                text="{historylog>OldValue}"
+                                            />
+                                            <Text
+                                                text="{historylog>NewValue}"
+                                            />
+                                            <Text text="{historylog>Remarks}" />
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </IconTabFilter>
+                            <IconTabFilter
+                                icon="sap-icon://activity-assigned-to-goal"
+                                iconColor="Critical"
+                                text="Defect Log"
+                                key="Approve"
+                                id="DefectTab"
+                            >
+                                <Table
+                                    id="defectlog"
+                                    items="{path:'DefectLog>/'}"
+                                    growing="true"
+                                    sticky="ColumnHeaders"
+                                    alternateRowColors="true"
+                                >
+                                    <headerToolbar>
+                                        <OverflowToolbar>
+                                            <Label
+                                                design="Bold"
+                                                text="Items ({= ${DefectLog>/}.length})"
+                                            />
+                                            <ToolbarSpacer />
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label text="Defect Count" />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label
+                                                text="RICEF ID"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="10%"
+                                        >
+                                            <Label
+                                                text="Defect"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="15%"
+                                        >
+                                            <Label
+                                                text="Description"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="15%"
+                                        >
+                                            <Label
+                                                text="Development Status"
+                                                wrapping="true"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="15%"
+                                        >
+                                            <Label
+                                                text=" Development Start Date"
+                                            />
+                                        </Column>
+                                        <Column
+                                            hAlign="Center"
+                                            width="15%"
+                                        >
+                                            <Label text="Dev Expt. End Date" />
+                                        </Column>
+                                        <Column>
+                                            <Label text="Remarks" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem
+                                            type="Navigation"
+                                            press="onDefectRow"
+                                        >
+                                            <Text
+                                                text="{DefectLog>DEFECT_NO}"
+                                            />
+                                            <Text text="{DefectLog>RICEF_ID}" />
+                                            <Text text="{DefectLog>DEFECT}" />
+                                            <Text
+                                                text="{DefectLog>DESCRIPTION}"
+                                            />
+                                            <Text text="{DefectLog>STATUS}" />
+                                            <Text
+                                                text="{path: 'DefectLog>START_DATE', type: 'sap.ui.model.type.DateTime', formatOptions: { pattern: 'dd/MM/y' }}"
+                                            />
+                                            <Text
+                                                text="{path: 'DefectLog>END_DATE', type: 'sap.ui.model.type.DateTime', formatOptions: { pattern: 'dd/MM/y' }}"
+                                            />
+                                            <Text text="{DefectLog>REMARKS}" />
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </IconTabFilter>
+                        </items>
+                    </IconTabBar>
+                </content>
+                <footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer />
+                        <!-- added remarks mandatory for query button -->
+                        <Button
+                            text="Remarks"
+                            type="Default"
+                            press="Remarks"
+                            visible="{=${datamodel2>/RemFlag} ==='X'}"
+                        />
+                        <Button
+                            text="Send For Code Review"
+                            type="Emphasized"
+                            visible="{=${datamodel2>/Cr} ==='X'}"
+                            press="onSndCodeReview"
+                        />
+                        <Button
+                            text="Code Reviewed"
+                            type="Back"
+                            visible="{=${datamodel2>/CrDone} ==='X'}"
+                            press="onCodeReview"
+                        />
+                        <Button
+                            text="Code Review Not Required"
+                            type="Reject"
+                            visible="{=${datamodel2>/Ncr} ==='X'}"
+                            press="onNotCodeReview"
+                        />
+                        <Button
+                            text="Save"
+                            type="Accept"
+                            press="save1"
+                            visible="{=${datamodel2>/Save1} ==='X'}"
+                        />
+                        <Button
+                            text="Save"
+                            type="Accept"
+                            press="save"
+                            visible="{=${datamodel2>/Zsave} ==='X'}"
+                        />
+                        <Button
+                            text="Submit"
+                            type="Success"
+                            press="submit"
+                            visible="{=${datamodel2>/Submit} ==='X'}"
+                        />
+                        <Button
+                            text="Accept"
+                            type="Accept"
+                            press="Accept"
+                            visible="{=${datamodel2>/Accept} ==='X'}"
+                        />
+                        <Button
+                            id="queryButton"
+                            text="Query"
+                            type="Attention"
+                            press="Query"
+                            visible="{=${datamodel2>/Enq} === 'X'}"
+                        />
+                        <Button
+                            text="Hold"
+                            type="Reject"
+                            press="Hold"
+                            visible="{=${datamodel2>/Hold} ==='X'}"
+                        />
+                        <Button
+                            text="Resume"
+                            type="Emphasized"
+                            press="On_Hold"
+                            visible="{=${datamodel2>/Unhold} ==='X'}"
+                        />
+                        <Button
+                            text="Send For UT"
+                            type="Emphasized"
+                            press="UT"
+                            visible="{=${datamodel2>/Ut} ==='X'}"
+                        />
+                        <Button
+                            text=" Send For UAT"
+                            type="Emphasized"
+                            press="UAT"
+                            visible="{=${datamodel2>/Uat} ==='X'}"
+                        />
+                        <Button
+                            text=" Send For PRD"
+                            type="Emphasized"
+                            press="PRD"
+                            visible="{=${datamodel2>/PrdFlag} ==='X'}"
+                        />
+                        <Button
+                            text="Update"
+                            type="Accept"
+                            press="onUpdateReq"
+                            visible="{=${datamodel2>/UpdateAttach} ==='X'}"
+                        />
+                        <Button
+                            text="Update"
+                            type="Accept"
+                            press="onUpdate"
+                            visible="{=${datamodel2>/UpdateFlag} ==='X'}"
+                        />
+                        <Button
+                            text="Delete"
+                            type="Reject"
+                            press="Deletetc"
+                            visible="{=${datamodel2>/DeleteTc} ==='X'}"
+                        />
+                        <Button
+                            text="Cancel"
+                            type="Reject"
+                            press="Reject"
+                            visible="{=${datamodel2>/Cancel} ==='X'}"
+                        />
+                        <Button
+                            text="Close Development"
+                            type="Reject"
+                            press="CloseTicket"
+                            visible="{=${datamodel2>/CloseFlag} ==='X'}"
+                        />
+                        <Button text="Under Manager Approval" id="UmaId" press="onButtonPress" visible="{=${datamodel2>/DevStatus}==='Under Managers Approval'}"
+                            />
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

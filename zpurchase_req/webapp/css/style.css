@@ -1,0 +1,7 @@
+.colonLeft {
+    text-align: right;
+    width: 100px;
+    display: inline-block;
+    margin-right: 8px;
+    box-sizing: border-box;
+}

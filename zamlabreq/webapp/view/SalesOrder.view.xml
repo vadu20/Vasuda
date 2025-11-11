@@ -1,0 +1,215 @@
+<mvc:View id="_IDGenView1"
+    controllerName="com.interplex.zamlabreq.controller.SalesOrder"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:t="sap.ui.table">
+    <Page id="_IDGenPage1" showFooter="true" title="{worklistView>/pageTitle}" showHeader="true" enableScrolling="true" showNavButton="true" navButtonPress="onNavBack" titleLevel="H1" busy="{worklistView>/detailPageBusy}">
+        <headerContent>
+            <Button id="_IDGenButton1" icon="sap-icon://edit" tooltip="Edit Request" press=".onEdit" visible="{worklistView>/editButton}"/>
+            <Button id="_IDGenButton2" icon="sap-icon://display" tooltip="Display Request" press=".onDisplay" visible="{worklistView>/displayButton}"/>
+        </headerContent>
+        <Panel id="_IDGenPanel1" expandable="true" expanded="true" width="auto" class="sapUiResponsiveMargin">
+            <headerToolbar>
+                <Toolbar id="_IDGenToolbar1" height="1.5rem" style="Clear">
+                    <Title id="_IDGenTitle1" text="Request Form Header"/>
+                </Toolbar>
+            </headerToolbar>
+            <f:SimpleForm id="_IDGenSimpleForm1" class="sapUiNoMargin">
+                <f:content>
+                    <!-- <core:Title text=""/> -->
+                    <Label id="_IDGenLabel1" text="Customer ID" class="sapUiSmallMarginTop" required="true"/>
+                    <Input id="Customerid" value="{Request>/Customerid}" showValueHelp="true" valueHelpRequest="valueHelpCustomer" editable="{worklistView>/editable}"/>
+                    <!-- <Text id="idCustomerName" textAlign="Center" text="{Request>/Customername}"></Text> -->
+                    <Text id="idCustomerName" textAlign="Center" text="{worklistView>/customerName}"/>
+                    <!-- <Input value="{Request>/Customerid}" maxLength="10" editable="{worklistView>/editable}"/> -->
+                    <Label id="_IDGenLabel2" text="Project ID" class="sapUiSmallMarginTop" required="true"/>
+                    <Input id="Projectid" value="{Request>/Projectid}" required="true" maxLength="10" editable="{worklistView>/editable}"/>
+                    <Label id="_IDGenLabel3" text="Cust PO" class="sapUiSmallMarginTop"/>
+                    <Input id="_IDGenInput1" value="{Request>/Custpo}" maxLength="10" editable="{worklistView>/editable}"/>
+                    <Label id="_IDGenLabel4" text="Testing Lead Time" class="sapUiSmallMarginTop"/>
+                    <ComboBox id="_IDGenComboBox1" items="{TestingLeadTimeSet>/}" selectedKey="{Request>/Testingleadtime}" editable="{worklistView>/editable}">
+                        <core:ListItem id="_IDGenListItem1" key="{TestingLeadTimeSet>Leadtimeid}" text="{TestingLeadTimeSet>Leadtimedescriptoin}"/>
+                        <!-- <core:ListItem key="Urgent Request (2 working days)" text="Urgent Request (2 working days)"/> -->
+                        <!-- <core:ListItem key="3-6 working days" text="3-6 working days"/> -->
+                        <!-- <core:ListItem key="3-6 working days" text="3-6 working days"/> -->
+                        <!-- <core:ListItem key="7-14 working days" text="7-14 working days"/> -->
+                    </ComboBox>
+                    <!-- <Input value="{Request>/Testingleadtime}" maxLength="10" editable="{worklistView>/editable}"/> -->
+                    <Label id="_IDGenLabel5" text="Sample Retention Time" class="sapUiSmallMarginTop"/>
+                    <ComboBox id="_IDGenComboBox2" items="{SampleRetentionTimeSet>/}" selectedKey="{Request>/Sampleretentiontime}" editable="{worklistView>/editable}">
+                        <core:ListItem id="_IDGenListItem2" key="{SampleRetentionTimeSet>Retentionid}" text="{SampleRetentionTimeSet>Description}"/>
+                        <!-- <core:ListItem key="1 Month" text="1 Month"/> -->
+                        <!-- <core:ListItem key="3 Months (RoHS test only)" text="3 Months (RoHS test only)"/> -->
+                        <!-- <core:ListItem key="Discard after test / Return to Customer" text="Discard after test / Return to Customer"/> -->
+                    </ComboBox>
+                    <!-- <Input value="{Request>/Sampleretentiontime}" maxLength="10" editable="{worklistView>/editable}"/> -->
+                    <Label id="_IDGenLabel6" text="Sample Condition" class="sapUiSmallMarginTop"/>
+                    <ComboBox id="_IDGenComboBox3" items="{SampleConditionSet>/}" selectedKey="{Request>/Samplecondition}" editable="{worklistView>/editable}">
+                        <core:ListItem id="_IDGenListItem3" key="{SampleConditionSet>Conditionid}" text="{SampleConditionSet>Description}"/>
+                        <!-- <core:ListItem key="Rejected" text="Rejected"/> -->
+                    </ComboBox>
+                    <Label id="_IDGenLabel7" text="Remarks" class="sapUiSmallMarginTop"/>
+                    <TextArea id="_IDGenTextArea1" value="{Request>/Comments}" editable="{worklistView>/editable}"/>
+                    <core:Title id="_IDGenTitle2" text="" class="sapUiNoMargin"/>
+                    <Label id="_IDGenLabel8" text="Job ID" class="sapUiSmallMarginTop"/>
+                    <Input id="_IDGenInput2" value="{Request>/Jobid}" maxLength="10" editable="false"/>
+                    <Label id="_IDGenLabel9" text="Job Type" class="sapUiSmallMarginTop"/>
+                    <Input id="_IDGenInput3" value="{Request>/Jobtype}" maxLength="10" editable="{worklistView>/editable}"/>
+                    <Label id="_IDGenLabel10" text="Created By" class="sapUiSmallMarginTop"/>
+                    <Input id="_IDGenInput4" value="{Request>/Createdby}" maxLength="10" editable="{worklistView>/editable}"/>
+                    <Label id="_IDGenLabel11" text="Creation Date / Time" class="sapUiSmallMarginTop"/>
+                    <!-- <DatePicker value="{path:'Request>/Createdon'}" valueFormat="yyyy-MM-ddT00:00:00" displayFormat="dd-MM-yyyy" -->
+                    <!-- 	editable="{worklistView>/editable}"/> -->
+                    <DatePicker id="_IDGenDatePicker1" value="{path:'Request>/Createdon', formatter :'.formatter.dateFormatterCreate'}" valueFormat="yyyy-MM-ddT00:00:00" displayFormat="dd-MM-yyyy" editable="{worklistView>/editable}"/>
+                    <Label id="_IDGenLabel12" text="Total" class="sapUiSmallMarginTop"/>
+                    <Input id="_IDGenInput5" value="{Request>/Netwr}" editable="false"/>
+                </f:content>
+                <f:layoutData>
+                    <FlexItemData id="_IDGenFlexItemData1" shrinkFactor="0" backgroundDesign="Solid" styleClass="sapContrastPlus"/>
+                </f:layoutData>
+            </f:SimpleForm>
+            <!-- <f:SimpleForm class="sapUiNoMargin"> -->
+            <!-- 	<core:Title text=""/> -->
+            <!-- 	<Label text="Remarks" class="sapUiSmallMarginTop"/> -->
+            <!-- 	<TextArea value="{Request>/Comments}"></TextArea> -->
+            <!-- </f:SimpleForm> -->
+        </Panel>
+        <Page id="_IDGenPage2" showHeader="false" enableScrolling="false" class="sapUiContentPadding">
+            <Panel id="_IDGenPanel2" expandable="true" expanded="true" width="auto" class="sapUiResponsiveMargin">
+                <headerToolbar>
+                    <Toolbar id="_IDGenToolbar2" height="1.5rem" style="Clear">
+                        <Title id="_IDGenTitle3" text="Request Form Items"/>
+                        <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+                        <!-- <Button icon="sap-icon://drop-down-list"/> -->
+                    </Toolbar>
+                </headerToolbar>
+                <!-- <ScrollContainer width="120%" horizontal="true" vertical="true" focusable="true"> -->
+                <!-- <VBox> -->
+                <t:Table id="idItemTable" rows="{Request>/RequestToItemsNav/results}" selectionMode="MultiToggle" visibleRowCount="{worklistView>/visibleRowCount}" alternateRowColors="true" rowSelectionChange="onSelectionChange">
+                    <t:extension>
+                        <Toolbar id="_IDGenToolbar3">
+                            <content>
+                                <Title id="title" text="Products"/>
+                                <Button id="_IDGenButton3" text="Create Sales Order" tooltip="Create Sales Order" press=".onSalesDetails" enabled="{worklistView>/createSalesOrder}" type="Emphasized"/>
+                                <Button id="_IDGenButton4" icon="sap-icon://add" tooltip="Create Item" press=".onAddItem" enabled="{worklistView>/editable}"/>
+                                <Button id="_IDGenButton5" icon="sap-icon://copy" tooltip="Copy Item" press=".onCopyItem" enabled="{worklistView>/editable}"/>
+                                <Button id="_IDGenButton6" icon="sap-icon://delete" tooltip="Delete Item" press=".onDeleteItem" enabled="{worklistView>/editable}"/>
+                                <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+                            </content>
+                        </Toolbar>
+                    </t:extension>
+                    <t:columns>
+                        <t:Column id="_IDGenColumn1" width="4rem">
+                            <Label id="_IDGenLabel13" text="Item"/>
+                            <t:template>
+                                <Text id="_IDGenText1" text="{Request>Item}"/>
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn2">
+                            <Label id="_IDGenLabel14" text="Material Number" required="true"/>
+                            <t:template>
+                                <Input id="_IDGenInput6" value="{Request>Materialnumber}" showValueHelp="true" valueHelpRequest="valueHelpMaterial"/>
+                                <!-- <Input value="{Request>Materialnumber}" showSuggestion="true" showValueHelp="true" valueHelpRequest="handleBatchValueHelpMatnr" -->
+                                <!-- 	suggestionItems="{/MaterialDescriptionsSet}" valueHelpOnly="false" editable="{worklistView>/editable}" maxLength="18" required="true"> -->
+                                <!-- 	<suggestionItems> -->
+                                <!-- 		<core:Item text="{Matnr}"/> -->
+                                <!-- 	</suggestionItems> -->
+                                <!-- </Input> -->
+                                <!-- <Input value="{Request>Materialnumber}" editable="{worklistView>/editable}" required="true"/> -->
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn3">
+                            <Label id="_IDGenLabel15" text="Test Group"/>
+                            <t:template>
+                                <ComboBox id="_IDGenComboBox4" change="onTestGroupChange" items="{TestGroupsSet>/}" selectedKey="{Request>Testgroup}" editable="{worklistView>/editable}" showSecondaryValues="false">
+                                    <core:ListItem id="_IDGenListItem4" key="{TestGroupsSet>Groupid}" text="{TestGroupsSet>Groupnamedescription}" additionalText="{TestGroupsSet>Groupname}"/>
+                                    <!-- <core:ListItem key="CH" text="CH (Chemical Test for)"/> -->
+                                    <!-- <core:ListItem key="RH" text="RH (RoHS / Other HS Test)"/> -->
+                                </ComboBox>
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn4">
+                            <Label id="_IDGenLabel16" text="Test Services"/>
+                            <t:template>
+                                <ComboBox id="_IDGenComboBox5" items="{TestServiceSet>/}" selectedKey="{Request>Testservices}" editable="{worklistView>/editable}" showSecondaryValues="true">
+                                    <core:ListItem id="_IDGenListItem5" key="{TestServiceSet>Serviceid}" text="{TestServiceSet>Shortdescription}" additionalText="{TestServiceSet>Groupname}"/>
+                                    <!-- <core:ListItem key="CH" text="CH (Chemical Test for)"/> -->
+                                    <!-- <core:ListItem key="RH" text="RH (RoHS / Other HS Test)"/> -->
+                                </ComboBox>
+                                <!-- <ComboBox selectedKey="{Request>Testservices}" editable="{worklistView>/editable}"></ComboBox> -->
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn5">
+                            <Label id="_IDGenLabel17" text="Sample Type"/>
+                            <t:template>
+                                <ComboBox id="_IDGenComboBox6" selectedKey="{Request>Sampletype}" items="{SampleTypeSet>/}" editable="{worklistView>/editable}">
+                                    <core:ListItem id="_IDGenListItem6" key="{SampleTypeSet>Sampletypeid}" text="{SampleTypeSet>Description}"/>
+                                </ComboBox>
+                                <!-- <Input value="{Request>Sampletype}" editable="{worklistView>/editable}"/> -->
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn6">
+                            <Label id="_IDGenLabel18" text="Quantity" required="true"/>
+                            <t:template>
+                                <Input id="_IDGenInput7" value="{Request>Quantity}" required="true" liveChange="onQuantityLiveChange" valueLiveUpdate="true" editable="{worklistView>/editable}" type="Number"/>
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn7">
+                            <Label id="_IDGenLabel19" text="Unit Price" required="true"/>
+                            <t:template>
+                                <Input id="_IDGenInput8" value="{Request>Unitprice}" required="true" liveChange="onUnitPriceLiveChange" valueLiveUpdate="true" editable="{worklistView>/editable}" type="Number"/>
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn8">
+                            <Label id="_IDGenLabel20" text="Total (Qty * U/P)"/>
+                            <t:template>
+                                <Input id="_IDGenInput9" value="{Request>Total}" editable="false"/>
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn9">
+                            <Label id="_IDGenLabel21" text="Currency" required="true"/>
+                            <t:template>
+                                <Input id="_IDGenInput10" value="{Request>Currency}" showValueHelp="true" valueHelpRequest="valueHelpCurrencyCode" editable="{worklistView>/editable}"/>
+                                <!-- <ComboBox selectedKey="{Request>Currency}" items="{CurrencyCodesSet>/}" editable="{worklistView>/editable}"> -->
+                                <!-- 	<core:ListItem key="{CurrencyCodesSet>Waers}" text="{CurrencyCodesSet>Waers}"/> -->
+                                <!-- </ComboBox> -->
+                                <!-- <Input value="{Request>Currency}" required="true" editable="{worklistView>/editable}"/> -->
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn10">
+                            <Label id="_IDGenLabel22" text="Sample Remarks"/>
+                            <t:template>
+                                <Input id="_IDGenInput11" value="{Request>Sampleremarks}" editable="{worklistView>/editable}"/>
+                            </t:template>
+                        </t:Column>
+                        <t:Column id="_IDGenColumn11">
+                            <Label id="_IDGenLabel23" text="Material Sales Text (SO)"/>
+                            <t:template>
+                                <Input id="_IDGenInput12" value="{Request>Materialsalestext}" editable="{worklistView>/editable}"/>
+                            </t:template>
+                        </t:Column>
+                    </t:columns>
+                </t:Table>
+                <!-- </VBox> -->
+                <!-- </ScrollContainer> -->
+            </Panel>
+        </Page>
+        <footer>
+            <Toolbar id="_IDGenToolbar4">
+                <!-- <OverflowToolbar> -->
+                <Button id="_IDGenButton7" icon="sap-icon://alert" text="{= ${message>/}.length }" visible="{= ${message>/}.length > 0 }" type="Emphasized" press="onMessagePopoverPress"/>
+                <ToolbarSpacer id="_IDGenToolbarSpacer3"/>
+                <Button id="_IDGenButton8" text="{i18n>save}" type="Emphasized" press="onSaveRequestForm" enabled="{worklistView>/editable}" visible="{worklistView>/save}"/>
+                <Button id="_IDGenButton9" text="{i18n>update}" type="Emphasized" press="onSaveRequestForm" enabled="{worklistView>/update}" visible="{worklistView>/update}"/>
+                <Button id="_IDGenButton10" text="{i18n>cancel}" type="Default" press="onNavBack"/>
+                <!-- </OverflowToolbar> -->
+            </Toolbar>
+        </footer>
+        <!-- </content> -->
+    </Page>
+</mvc:View>

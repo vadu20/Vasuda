@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<SelectDialog id="_IDGenSelectDialog1" noDataText="No Customer Found" title="Select Customer" search="_handleBatchValueHelpSearch"
+		confirm="_handleBatchValueHelpClose" cancel="_handleBatchValueHelpClose" items="{/CustomerSet}">
+		<StandardListItem id="_IDGenStandardListItem1" title="{Kunnr}" description="{Name1} {Name2}"/>
+	</SelectDialog>
+	<!--<ResponsivePopover title="Container Details" class="sapUiTinyMargin">-->
+	<!--	<content>-->
+	<!--<l:Grid class="sapUiTinyMargin">-->
+	<!--	<l:content>-->
+	<!--		<Text text="{i18n>label.tableColumn.Reqid1} {SelectedRecordSet>/Reqid}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.TimeUse} {SelectedRecordSet>/TimeUse}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.Lgnum} {SelectedRecordSet>/Lgnum}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.CurrLoc} {SelectedRecordSet>/CurrLoc}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.LocUse} {SelectedRecordSet>/LocUse}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.UseBin} {SelectedRecordSet>/UseBin}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.EndLoc} {SelectedRecordSet>/EndLoc}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.EndBin} {SelectedRecordSet>/EndBin}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.TimeEnd} {SelectedRecordSet>/TimeEnd}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.ContCont} {SelectedRecordSet>/ContCont}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.ReqPrior} {SelectedRecordSet>/ReqPrior}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.Tanum}: {SelectedRecordSet>/Tanum}"/>-->
+	<!--		<Text text="{i18n>label.tableColumn.ContId}: {SelectedRecordSet>/ContId}"/>-->
+	<!--	</l:content>-->
+	<!--</l:Grid>-->
+	<!--<Panel>-->
+	<!--	<Text text="Comments: {SelectedRecordSet>/Comments}"/>-->
+	<!--</Panel>-->
+	<!--	</content>-->
+	<!--</ResponsivePopover>-->
+</core:FragmentDefinition>

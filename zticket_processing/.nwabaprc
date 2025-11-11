@@ -1,0 +1,12 @@
+{
+    "base": "./dist",
+    "conn_usestrictssl": false,
+    "conn_server": "http://sapgwf01.interplex.local:8010",
+    "conn_client": "800",
+    "conn_user": "IEH.10093808",
+    "conn_password": "Banu@786",
+    "abap_package": "ZFIORI",
+    "abap_transport": "FGDK900281",
+    "abap_bsp": "zdevtracker",
+    "abap_bsp_text": "Development Tracker"
+}

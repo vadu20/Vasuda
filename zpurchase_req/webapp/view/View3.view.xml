@@ -1,0 +1,273 @@
+<mvc:View
+    controllerName="com.interplex.zpurchasereq.controller.View3"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+>
+    <f:DynamicPage
+        title="Order Details"
+        headerExpanded="true"
+        showFooter="true"
+        preserveHeaderStateOnScroll="true"
+    >
+                    <f:title>
+                    <f:DynamicPageTitle id="_IDGenDynamicPageTitle2">
+                        <f:heading>
+                            <Title
+                                id="_IDGenTitle2"
+                                text="Create MRN"
+                            />
+                        </f:heading>
+                    </f:DynamicPageTitle>
+                </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <fb:FilterBar
+                    id="idFilterBar"
+                    useToolbar="false"
+                    reset="onReset"
+                    search="onSearch"
+                    showRestoreButton="false"
+                >
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem4"
+                            mandatory="true"
+                            visibleInFilterBar="true"
+                            groupName="__$INTERNAL$"
+                            name="Order"
+                            label="Order"
+                        >
+                            <fb:control>
+                                <Input
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpOrder"
+                                    suggest=".onSuggestOrder"
+                                    showSuggestion="true"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox>
+                <VBox>
+                    <Panel
+                        headerText="Header Information"
+                        expandable="false"
+                        class="sapUiSmallMargin"
+                    >
+                        <content>
+                            <form:SimpleForm
+                                editable="true"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="2"
+                                labelSpanL="4"
+                                labelSpanM="2"
+                                labelSpanS="2"
+                                adjustLabelSpan="false"
+                                columnsXL="3"
+                                columnsL="2"
+                                columnsM="1"
+                                singleContainerFullSize="false"
+                            >
+                                <core:Title />
+                                <Label text="MRN" />
+                                <Input value="{oHeaderModel>/MrnNo}" editable="false"/>
+                                <Label text="Document Date" />
+                                <Input value="{oHeaderModel>/DocDate}" editable="false" id="idDocDateInput" />
+                                <Label text="Work Center" />
+                                <Input value="{oHeaderModel>/WorkCenter}" editable="false"/>
+                                <Label text="Materail" />
+                                <Input value="{oHeaderModel>/Material}" editable="false"/>
+                                <Label text="Target Quantity" />
+                                <Input value="{oHeaderModel>/TargetQuantity}" />
+                                <Input value="{oHeaderModel>/UoM}" editable="false"/>
+
+                                <core:Title />
+                                <Label text="Order" />
+                                <Input value="{oHeaderModel>/OrderNumber}" editable="false"/>
+                                <Label text="User Name" />
+                                <Input value="{oHeaderModel>/UserName}" editable="false"/>
+                                <Label text="Reference" />
+                                <Input value="{oHeaderModel>/Reference}" editable="true"/>
+                                <Label text="Dest Location " />
+                                <Input value="{oHeaderModel>/PlanPlant}" editable="true"/>
+                                <Input value="{oHeaderModel>/StorageLocation}" editable="true" required="true" />
+
+                                <Label text="Doc.Header Test" />
+                                <Input value="{oHeaderModel>/HeaderText}" />
+                            </form:SimpleForm>
+                        </content>
+                    </Panel>
+                </VBox>
+
+                <Panel
+                    headerText="Item Information"
+                    expandable="false"
+                    class="sapUiSmallMargin"
+                    width="100%"
+                >
+                    <content>
+                        <ScrollContainer
+                            width="100%"
+                            height="auto"
+                            horizontal="true"
+                            vertical="true"
+                            focusable="false"
+                            class="sapUiNoContentPadding"
+                        >
+                            <Table
+                                id="itemTable"
+                                inset="false"
+                                mode="None"
+                                items="{orderItemModel>/}"
+                                width="2000px"
+                            >
+                                <columns>
+                                    <Column width="100px">
+                                        <Text text="Item No" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Work Center" />
+                                    </Column>
+                                    <Column width="150px">
+                                        <Text text="Short Text" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Component" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="Reqmt Qty" />
+                                    </Column>
+                                    <Column width="80px">
+                                        <Text text="Unit" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Apply Quantity" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="From Loc" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="Entry Unit" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="Mvmt Type" />
+                                    </Column>
+                                    <Column width="150px">
+                                        <Text text="Operation/Activity" />
+                                    </Column>
+                                    <Column width="200px">
+                                        <Text text="Material Desc" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="From Plant" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Dest Plant" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Dest Loc" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Issue Quantity" />
+                                    </Column>
+                                    <Column width="150px">
+                                        <Text text="Total Qty Issued" />
+                                    </Column>
+                                    <Column width="180px">
+                                        <Text text="Balance Qty to Issue" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{orderItemModel>Item}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>WorkCenter}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>ShortText}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>Material}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>ReqmtQty}"
+                                            />
+                                            <Text text="{orderItemModel>UoM}" />
+                                           
+                                            <Input value="{orderItemModel>ApplyQty}"></Input>
+                                            <Text
+                                                text="{orderItemModel>FromLocation}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>ApplyUom}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>MovementType}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>Operation}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>MaterialDescription}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>FromPlant}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>DestPlant}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>DestLoc}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>IssueQty}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>TotalQtyIssued}"
+                                            />
+                                            <Text
+                                                text="{orderItemModel>BalQtyToIssue}"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </ScrollContainer>
+                    </content>
+                </Panel>
+            </VBox>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar
+                id="_IDGenOverflowToolbar1"
+                visible="true"
+            >
+                <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                <Button
+                    id="_IDGenButton1"
+                    type="Accept"
+                    text="Save"
+                    press="onSave"
+                />
+                <Button
+                    id="_IDGenButton2"
+                    type="Reject"
+                    text="Cancel"
+                    press="onCancel"
+                />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

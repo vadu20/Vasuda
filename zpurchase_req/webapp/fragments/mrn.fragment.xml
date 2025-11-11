@@ -1,0 +1,137 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="MRNDialog"
+        title="Select MRN"
+        stretchOnPhone="true"
+        contentWidth="700px"
+        contentHeight="400px"
+        afterClose="onVHClose"
+    >
+        <Table
+            id="MRNTable"
+            items="{oMRNModel>/}"
+        >
+            <columns>
+                <!-- MRN Column -->
+                <Column>
+                    <header>
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                        >
+                            <Text text="MRN" />
+                            <Button
+                                icon="sap-icon://filter"
+                                type="Transparent"
+                                press="onOpenFilter"
+                            >
+                                <customData>
+                                    <core:CustomData
+                                        key="field"
+                                        value="Zmrno"
+                                    />
+                                </customData>
+                            </Button>
+                        </HBox>
+                    </header>
+                </Column>
+
+                <!-- Order Column -->
+                <Column>
+                    <header>
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                        >
+                            <Text text="Order" />
+                            <Button
+                                icon="sap-icon://filter"
+                                type="Transparent"
+                                press="onOpenFilter"
+                            >
+                                <customData>
+                                    <core:CustomData
+                                        key="field"
+                                        value="Aufnr"
+                                    />
+                                </customData>
+                            </Button>
+                        </HBox>
+                    </header>
+                </Column>
+
+                <!-- Reference Column -->
+                <Column>
+                    <header>
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                        >
+                            <Text text="Reference" />
+                            <Button
+                                icon="sap-icon://filter"
+                                type="Transparent"
+                                press="onOpenFilter"
+                            >
+                                <customData>
+                                    <core:CustomData
+                                        key="field"
+                                        value="Xblnr"
+                                    />
+                                </customData>
+                            </Button>
+                        </HBox>
+                    </header>
+                </Column>
+
+                <!-- User Column -->
+                <Column>
+                    <header>
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                        >
+                            <Text text="User Name" />
+                            <Button
+                                icon="sap-icon://filter"
+                                type="Transparent"
+                                press="onOpenFilter"
+                            >
+                                <customData>
+                                    <core:CustomData
+                                        key="field"
+                                        value="Usnam"
+                                    />
+                                </customData>
+                            </Button>
+                        </HBox>
+                    </header>
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem
+                    type="Active"
+                    press="onSelectMRN"
+                >
+                    <cells>
+                        <Text text="{oMRNModel>Zmrno}" />
+                        <Text text="{oMRNModel>Aufnr}" />
+                        <Text text="{oMRNModel>Xblnr}" />
+                        <Text text="{oMRNModel>Usnam}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <endButton>
+            <Button
+                text="Close"
+                press="onVHClose"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

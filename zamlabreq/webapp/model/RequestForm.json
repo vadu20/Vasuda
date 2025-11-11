@@ -1,0 +1,27 @@
+{
+	"result": {
+		"CustomerID": "",
+		"ProjectID": "",
+		"CustPO": "",
+		"TestingLeadTime": "",
+		"SampleRetentionTime": "",
+		"SampleCondition": "",
+		"JobID": "",
+		"JobType": "",
+		"CreatedBy": "",
+		"CreationDateTime": "",
+		"items": [{
+			"Item": "",
+			"MaterialNumber": "",
+			"TestGroup": "",
+			"TestServices": "",
+			"SampleType": "",
+			"Quantity": "",
+			"UnitPrice": "",
+			"Currency": "",
+			"Total": "",
+			"SampleRemarks": "",
+			"MaterialSalesText": ""
+		}]
+	}
+}

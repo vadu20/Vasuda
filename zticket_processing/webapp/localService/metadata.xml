@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZCA_TRACKER_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="BusinessUnit" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ParentField"/>
+                    <PropertyRef Name="ChildField"/>
+                </Key>
+                <Property Name="ParentField" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Parent Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChildField" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Child Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PaFldDisc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Parent Field Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="DAnalytics" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TICKET_NO"/>
+                </Key>
+                <Property Name="TICKET_NO" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ticket Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Dashboard" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TicketNo"/>
+                </Key>
+                <Property Name="TicketNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ticket  Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="File" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ReqNo"/>
+                </Key>
+                <Property Name="ReqNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ticket Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="History" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TicketNo"/>
+                </Key>
+                <Property Name="TicketNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ticket Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aging" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Aging" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TicketDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TicketNo"/>
+                </Key>
+                <Property Name="TicketNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ticket Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TicketLogs" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                    <PropertyRef Name="TicketNo"/>
+                    <PropertyRef Name="DateTc"/>
+                    <PropertyRef Name="TimeTc"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Serial Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TicketNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Ticket Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DateTc" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TimeTc" Type="Edm.Time" Nullable="false" Precision="0" sap:unicode="false" sap:label="Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TicketStatus" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Ticket Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Remarks" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Remarks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActionBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aging" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Aging" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ColumnN" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Changes" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OldValue" Type="Edm.String" Nullable="false" MaxLength="128" sap:unicode="false" sap:label="Old Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NewValue" Type="Edm.String" Nullable="false" MaxLength="128" sap:unicode="false" sap:label="New Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TicketF4" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Field"/>
+                    <PropertyRef Name="InputTc"/>
+                </Key>
+                <Property Name="Field" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InputTc" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Input" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Last Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZCA_TRACKER_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="BusinessUnitSet" EntityType="ZCA_TRACKER_SRV.BusinessUnit" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="D_AnalyticsSet" EntityType="ZCA_TRACKER_SRV.DAnalytics" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="DashboardSet" EntityType="ZCA_TRACKER_SRV.Dashboard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="Fileset" EntityType="ZCA_TRACKER_SRV.File" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="HistorySet" EntityType="ZCA_TRACKER_SRV.History" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="Ticket_DetailsSet" EntityType="ZCA_TRACKER_SRV.TicketDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="Ticket_logSet" EntityType="ZCA_TRACKER_SRV.TicketLogs" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="Ticket_f4Set" EntityType="ZCA_TRACKER_SRV.TicketF4" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapgwf01.interplex.local:8010/sap/opu/odata/sap/ZCA_TRACKER_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapgwf01.interplex.local:8010/sap/opu/odata/sap/ZCA_TRACKER_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

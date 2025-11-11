@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Dialog id="_IDGenDialog1" title="{i18n>salesOrderInfo}" resizable="true" class="sapUiContentPadding" contentHeight="auto" contentWidth="auto" draggable="true"
+		showHeader="true" busy="{worklistView>/containerBusy}" busyIndicatorDelay="{worklistView>/busyIndicatorDelay}">
+		<f:SimpleForm editable="true" id="AddFormId" singleContainerFullSize="true">
+			<!--<f:toolbar>-->
+			<!--	<Toolbar>-->
+			<!--		<Title text="Sales Order Header Details" level="H4" titleStyle="H4"/>-->
+			<!--	</Toolbar>-->
+			<!--</f:toolbar>-->
+			<f:content>
+
+				<Label id="a_IDGenLabel1" text="{i18n>salesDocumentType}" required="true"/>
+				<Input id="a_IDGenInput1" value="{SalesDocumentTypeSet>Auart}" showValueHelp="true" valueHelpRequest="valueHelpSalesDocumentType" required="true"></Input>
+				<Label id="a_IDGenLabel2" text="{i18n>selectSalesOrganization}" required="true"/>
+				<Input id="a_IDGenInput2" value="{SalesDocumentTypeSet>Vkorg}" showValueHelp="true" valueHelpRequest="valueHelpSalesOrganization" required="true"></Input>
+				<Label id="a_IDGenLabel3" text="{i18n>distributionChannel}" required="true"/>
+				<Input id="a_IDGenInput3" value="{SalesDocumentTypeSet>Vtweg}" showValueHelp="true" valueHelpRequest="valueHelpDistributionChannel" required="true"></Input>
+				<Label id="a_IDGenLabel4" text="{i18n>divisions}" required="true"/>
+				<Input id="a_IDGenInput4" value="{DivisionsSet>Spart}" showValueHelp="true" valueHelpRequest="valueHelpDivisions" required="true"></Input>
+				<Label id="a_IDGenLabel5" text="{i18n>plant}" required="true"/>
+				<Input id="a_IDGenInput5" value="{PlantSet>Plant}" showValueHelp="true" valueHelpRequest="valueHelpPlant" required="true"></Input>
+			</f:content>
+		</f:SimpleForm>
+		<buttons>
+			<Button id="a_IDGenButton1" text="{i18n>label.button.submit}" type="Emphasized" press=".onSubmit"/>
+			<Button id="a_IDGenButton2" text="{i18n>label.button.cancel}" type="Default" press="onClose"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

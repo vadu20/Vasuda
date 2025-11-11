@@ -1,0 +1,52 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:fb="sap.ui.comp.filterbar">
+	<Dialog id="addCustomerFragment" title="{i18n>AddNewCustomer}" icon="sap-icon://add-product" draggable="true" escapeHandler="onClose"
+		showHeader="true">
+		<fb:FilterBar id="idCustomerFilterBar" useToolbar="false" reset="onReset" search="onSearchCustomer" showRestoreButton="false"
+			showClearButton="false">
+			<fb:filterGroupItems>
+				<fb:FilterGroupItem id="_IDGenFilterGroupItem1" groupName="__$INTERNAL$" name="Kunnr" label="{i18n>selectionScreen.Kunnr}" partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input id="_IDGenInput1" maxLength="20"/>
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem id="_IDGenFilterGroupItem2" groupName="__$INTERNAL$" name="Name1" label="{i18n>selectionScreen.Name1}" partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input id="_IDGenInput2" maxLength="20"/>
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem id="_IDGenFilterGroupItem3" groupName="__$INTERNAL$" name="Vkorg" label="{i18n>selectionScreen.Vkorg}" partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input id="FltrSalesOrg" maxLength="4" value="1020"/>
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem id="_IDGenFilterGroupItem4" groupName="__$INTERNAL$" name="DUMMY"  partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Button text="{i18n>dummy}" press="onDummyButton" type="default" escapeHandler="onClose"/>
+					</fb:control>
+				</fb:FilterGroupItem>
+			</fb:filterGroupItems>
+		</fb:FilterBar>
+		<Table id="CustomerValueHelpTable" width="auto" noDataText="{worklistView>/tableNoDataText}"
+			busyIndicatorDelay="{worklistView>/tableBusyDelay}" growing="true" growingScrollToLoad="true" growingThreshold="10"
+			alternateRowColors="true" mode="None" showSeparators="Inner" showUnread="true" includeItemInSelection="false" columns="{ColumnsModel>/}"
+			sticky="ColumnHeaders,HeaderToolbar" class="sapUiTinyMargin">
+			<columns>
+				<Column id="_IDGenColumn1">
+					<HBox id="_IDGenHBox1" alignItems="Start" width="auto">
+						<Link id="_IDGenLink1" text="{ColumnsModel>colDes}" emphasized="true" press="handleColumnFilterOpen" wrapping="{= ${ColumnsModel>filterValue} !== '' }"
+							width="auto"/>
+						<core:Icon id="_IDGenIcon1" src="sap-icon://filter" hoverColor="#FF5733" visible="{= ${ColumnsModel>filterValue} !== '' }" press="handleColumnFilterOpen"/>
+						<core:Icon id="_IDGenIcon2" src="{ColumnsModel>sortIcon}" hoverColor="#FF5733" visible="{= ${ColumnsModel>sorted} !== '' }" press="handleColumnFilterOpen"/>
+					</HBox>
+				</Column>
+			</columns>
+		</Table>
+		<buttons>
+			<Button id="_IDGenButton1" text="{i18n>label.button.cancel}" type="Default" press="onClose"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

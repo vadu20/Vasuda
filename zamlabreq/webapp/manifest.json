@@ -1,0 +1,197 @@
+{
+  "_version": "1.40.0",
+  "sap.app": {
+      "id": "com.interplex.zamlabreq",
+      "type": "application",
+      "i18n": "i18n/i18n.properties",
+      "applicationVersion": {
+          "version": "0.0.1"
+      },
+      "title": "{{appTitle}}",
+      "description": "{{appDescription}}",
+      "resources": "resources.json",
+      "sourceTemplate": {
+          "id": "@sap/generator-fiori:worklist",
+          "version": "1.7.1",
+          "toolsId": "95a12e0b-7ff0-425c-ba3f-f712c63bb98f"
+      },
+      "dataSources": {
+          "mainService": {
+              "uri": "/sap/opu/odata/sap/ZSD_REQUEST_FORM_SRV/",
+              "type": "OData",
+              "settings": {
+                  "annotations": [],
+                  "localUri": "localService/metadata.xml",
+                  "odataVersion": "2.0"
+              }
+          }
+      },
+      "crossNavigation": {
+          "inbounds": {
+              "com-interplex-zamlabreq-inbound": {
+                  "signature": {
+                      "parameters": {},
+                      "additionalParameters": "allowed"
+                  },
+                  "semanticObject": "RequestForm",
+                  "action": "Display",
+                  "title": "{{flpTitle}}",
+                  "subTitle": "{{flpSubtitle}}",
+                  "icon": ""
+              }
+          }
+      }
+  },
+  "sap.ui": {
+      "technology": "UI5",
+      "icons": {
+          "icon": "",
+          "favIcon": "",
+          "phone": "",
+          "phone@2": "",
+          "tablet": "",
+          "tablet@2": ""
+      },
+      "deviceTypes": {
+          "desktop": true,
+          "tablet": true,
+          "phone": true
+      }
+  },
+  "sap.ui5": {
+      "flexEnabled": false,
+      "dependencies": {
+          "minUI5Version": "1.102.1",
+          "libs": {
+              "sap.m": {},
+              "sap.ui.core": {},
+              "sap.f": {},
+              "sap.suite.ui.generic.template": {},
+              "sap.ui.comp": {},
+              "sap.ui.generic.app": {},
+              "sap.ui.table": {},
+              "sap.ushell": {}
+          }
+      },
+      "contentDensities": {
+          "compact": true,
+          "cozy": true
+      },
+      "models": {
+          "i18n": {
+              "type": "sap.ui.model.resource.ResourceModel",
+              "settings": {
+                  "bundleName": "com.interplex.zamlabreq.i18n.i18n"
+              }
+          },
+          "RequestForm": {
+              "type": "sap.ui.model.json.JSONModel",
+              "uri": "model/RequestForm.json"
+          },
+          "": {
+              "dataSource": "mainService",
+              "settings": {
+                  "metadataUrlParams": {
+                      "sap-documentation": "heading"
+                  },
+                  "useBatch": false,
+                  "defaultBindingMode": "TwoWay"
+              }
+          }
+      },
+      "resources": {
+          "css": []
+      },
+      "routing": {
+          "config": {
+              "routerClass": "sap.m.routing.Router",
+              "viewType": "XML",
+              "viewPath": "com.interplex.zamlabreq.view",
+              "controlId": "app",
+              "controlAggregation": "pages",
+              "bypassed": {
+                  "target": [
+                      "notFound"
+                  ]
+              },
+              "async": true
+          },
+          "routes": [
+              {
+                  "pattern": "",
+                  "name": "TargetMain",
+                  "target": [
+                      "TargetMain"
+                  ]
+              },
+              {
+                  "name": "RouteMain",
+                  "pattern": "RouteMain",
+                  "target": [
+                      "TargetMain"
+                  ]
+              },
+              {
+                  "name": "Detail",
+                  "pattern": "Detail/:jobId:/:mode:",
+                  "target": [
+                      "TargetEdit"
+                  ]
+              },
+              {
+                  "name": "SalesOrder",
+                  "pattern": "SalesOrder/{SalesOrder}",
+                  "target": [
+                      "TargetSalesOrder"
+                  ]
+              },
+              {
+                  "name": "Invoice",
+                  "pattern": "Invoice/{InvoiceNumber}",
+                  "target": [
+                      "TargetInvoice"
+                  ]
+              }
+          ],
+          "targets": {
+              "TargetMain": {
+                  "viewType": "XML",
+                  "transition": "slide",
+                  "clearControlAggregation": false,
+                  "viewId": "Worklist",
+                  "viewName": "Worklist"
+              },
+              "TargetEdit": {
+                  "viewType": "XML",
+                  "transition": "slide",
+                  "clearControlAggregation": false,
+                  "viewId": "Object",
+                  "viewName": "Object",
+                  "viewLevel": 2
+              },
+              "TargetSalesOrder": {
+                  "viewType": "XML",
+                  "transition": "slide",
+                  "clearControlAggregation": false,
+                  "viewId": "SalesOrder",
+                  "viewName": "SalesOrder",
+                  "viewLevel": 2
+              },
+              "TargetInvoice": {
+                  "viewType": "XML",
+                  "transition": "slide",
+                  "clearControlAggregation": false,
+                  "viewId": "Invoice",
+                  "viewName": "Invoice",
+                  "viewLevel": 2
+              }
+          }
+      },
+      "rootView": {
+          "viewName": "com.interplex.zamlabreq.view.App",
+          "type": "XML",
+          "async": true,
+          "id": "app"
+      }
+  }
+}

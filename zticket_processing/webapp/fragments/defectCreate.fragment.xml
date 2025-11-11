@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form" title="Defect Details" contentWidth="50%">
+    <Dialog id="myDialog" title="Defect Details">
+
+        <f:SimpleForm id="formID">
+            <f:content>
+                <Label text="RICEF ID" required="true"></Label>
+                <Input value="{DefectLog>RICEF_ID}" id="defectID" editable="{= ${DefectLog>FLAG} !== 'X'}"></Input>
+
+                <Label text="Defect" required="true"></Label>
+                <Input value="{DefectLog>DEFECT}" id="defect" editable="{= ${DefectLog>FLAG} !== 'X'}"></Input>
+
+                <Label text="Description" required="true"></Label>
+                <Input value="{DefectLog>DESCRIPTION}" id="des" editable="{= ${DefectLog>FLAG} !== 'X'}"></Input>
+
+                <Label text="Development Status" required="true" visible="{= ${DefectLog>/FLAG} !== '' }"></Label>
+                <Select id="dev" forceSelection="false" items="{ path: 'defectStsModel>/', templateShareable: false }" selectedKey="{DefectLog>STATUS}" visible="{= ${DefectLog>/FLAG} !== '' }">
+                    <core:Item id="" text="{defectStsModel>InputTc}" key="{defectStsModel>InputTc}" />
+                </Select>
+
+                <Label text="Development Start Date" required="true"></Label>
+                <DatePicker id="startDate" value="{path:'DefectLog>START_DATE',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}" editable="{=${DefectLog>FLAG}!=='Y'}"></DatePicker>
+
+                <Label text="Dev Expt. End Date"></Label>
+
+                <DatePicker id="endDate" value="{path:'DefectLog>END_DATE',	'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd/MM/y'
+						}}" editable="{=${DefectLog>FLAG}!=='Y'}"></DatePicker>
+
+                <Label text="Remarks"></Label>
+                <Input value="{DefectLog>REMARKS}" id="remarks" editable="{=${DefectLog>FLAG}!=='Y'}"></Input>
+            </f:content>
+            <HBox>
+                <Button text="Save" press="onSavePress" class=".space"></Button>
+                <Button text="Cancel" press="onCancel"></Button>
+            </HBox>
+        </f:SimpleForm>
+
+    </Dialog>
+</core:FragmentDefinition>

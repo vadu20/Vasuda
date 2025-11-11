@@ -1,0 +1,39 @@
+<mvc:View
+    controllerName="project1.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+    >
+        <content>
+         <Input
+                id="idPersonInput"
+                placeholder="Select Person"
+                showValueHelp="true"
+                valueHelpRequest="onValueHelpRequest"
+            />
+            <Table items="{oModel>/persons}">
+                <columns>
+                    <Column>
+                        <Text text="First Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Last Name" />
+                    </Column>
+                </columns>
+                <items>
+                <ColumnListItem type="Navigation" press="onNavPress">
+                <cells>
+                <Text text="{oModel>firstname}"></Text>
+                <Text text="{oModel>lastname}"></Text>
+                </cells>
+                </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

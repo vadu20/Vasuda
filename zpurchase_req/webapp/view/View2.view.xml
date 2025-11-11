@@ -1,0 +1,250 @@
+<mvc:View
+    controllerName="com.interplex.zpurchasereq.controller.View2"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+>
+    <f:FlexibleColumnLayout
+        id="flexibleColumnLayout"
+        backgroundDesign="Solid"
+        layout="{layout>/layout}"
+    >
+        <f:beginColumnPages>
+            <f:DynamicPage
+                id="dynamicPageId"
+                toggleHeaderOnTitleClick="true"
+                showFooter="true"
+            >
+                <f:title>
+                    <f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+                        <f:heading>
+                            <Title
+                                id="_IDGenTitle1"
+                                text="MRN Goods Movement"
+                            />
+                        </f:heading>
+                    </f:DynamicPageTitle>
+                </f:title>
+                <f:header>
+                    <f:DynamicPageHeader
+                        id="_IDGenDynamicPageHeader1"
+                        pinnable="false"
+                    >
+                        <fb:FilterBar
+                            showFilterConfiguration="false"
+                            id="idFilterBar"
+                            useToolbar="false"
+                            reset="onReset"
+                            search="onSearch"
+                            showRestoreButton="false"
+                            persistencyKey="FilterBarPO"
+                        >
+                            <fb:filterGroupItems>
+                                <fb:FilterGroupItem
+                                    id="_IDGenFilterGroupItem4"
+                                    mandatory="true"
+                                    visibleInFilterBar="true"
+                                    groupName="__$INTERNAL$"
+                                    name="MRN"
+                                    label="MRN"
+                                >
+                                    <fb:control>
+                                        <Input
+                                            showValueHelp="true"
+                                            valueHelpRequest=".onValueHelpMRN"
+                                            suggest=".onSuggestMRN"
+                                            showSuggestion="true"
+                                            filterSuggests="false"
+                                        />
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                            </fb:filterGroupItems>
+                        </fb:FilterBar>
+                    </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                    <!-- MRN header information -->
+                    <VBox class="sapUiSmallMargin">
+                        <Toolbar>
+                            <Title text="MRN Header Information" />
+                        </Toolbar>
+                        <Toolbar class="sapUiTinyMarginTop">
+                            <Title text="MRN: " />
+                            <Text
+                                id="txtMRNHeader"
+                                text="{}"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <Title text="Plant: " />
+                            <Text
+                                id="txtPlantHeader"
+                                text="{}"
+                            />
+                        </Toolbar>
+
+                        <List
+                            id="mrnList"
+                            mode="SingleSelect"
+                            includeItemInSelection="true"
+                            items="{oHeaderModel>/}"
+                            itemPress="onPress"
+                        >
+                            <CustomListItem type="Active">
+                                <VBox class="sapUiSmallMargin">
+                                    <!-- Item No -->
+                                    <HBox class="sapUiSmallMarginBottom">
+                                        <Text
+                                            text="{= 'Item No ' + ${oHeaderModel>Zmrni} + ' :'}"
+                                            width="100px"
+                                            wrapping="false"
+                                        />
+                                        <Text
+                                            text="{oHeaderModel>Idnrk}"
+                                            wrapping="false"
+                                        />
+                                    </HBox>
+
+                                    <!-- Apply Qty (static) -->
+                                    <HBox class="sapUiSmallMarginBottom">
+                                        <Text
+                                            text="Apply Qty :"
+                                            width="120px"
+                                            class="colonLeft"
+                                        />
+                                        <Text
+                                            text="{oHeaderModel>BackendErfmg}"
+                                            width="100px"
+                                        />
+                                        <Text text="{oHeaderModel>Erfme}" />
+                                    </HBox>
+
+                                    <!-- ✅ Total Issued Qty (aligned same as others) -->
+                                    <HBox class="sapUiSmallMarginBottom">
+                                        <Text
+                                            text="Total Qty Issued :"
+                                            width="120px"
+                                            class="colonLeft"
+                                        />
+                                        <Text
+                                            text="{oHeaderModel>Erfmg1}"
+                                            width="100px"
+                                        />
+                                        <Text text="{oHeaderModel>Erfme1}" />
+                                    </HBox>
+
+                                    <!-- Issue Qty (dynamic) -->
+                                    <HBox class="sapUiSmallMarginBottom">
+                                        <Text
+                                            text="Issue Qty :"
+                                            width="120px"
+                                            class="colonLeft"
+                                        />
+                                        <Text
+                                            text="{oHeaderModel>Erfmg}"
+                                            width="100px"
+                                        />
+                                        <Text text="{oHeaderModel>Erfme}" />
+                                    </HBox>
+                                </VBox>
+                            </CustomListItem>
+                        </List>
+                    </VBox>
+                </f:content>
+            </f:DynamicPage>
+        </f:beginColumnPages>
+        <f:midColumnPages>
+            <f:DynamicPage
+                id="dynamicdetailPageId"
+                toggleHeaderOnTitleClick="false"
+                showFooter="true"
+            >
+                <f:title>
+                    <f:DynamicPageTitle id="_IDGenDynamicPageTitle2">
+                        <f:heading>
+                            <Title
+                                id="_IDGenTitle3"
+                                text="MRN Item Details"
+                            />
+                        </f:heading>
+                    </f:DynamicPageTitle>
+                </f:title>
+                <!-- MRN Item Details -->
+                <f:content>
+                    <ScrollContainer
+                        id="_IDGenScrollContainer1"
+                        horizontal="true"
+                        vertical="true"
+                        focusable="true"
+                        visible="true"
+                    >
+                        <Table
+                            id="_IDGenTable1"
+                            items="{oItemModel>/}"
+                            growing="true"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="" />
+                                </Column>
+                                <Column>
+                                    <Text text="SLOC" />
+                                </Column>
+                                <Column>
+                                    <Text text="Batch" />
+                                </Column>
+                                <Column>
+                                    <Text text="Date Of Manufactured" />
+                                </Column>
+                                <Column>
+                                    <Text text="Quantity" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <CheckBox
+                                            selected="{oItemModel>Sel}"
+                                            editable="true"
+                                            select=".onApplyQtySum"
+                                        />
+
+                                        <Text text="{oItemModel>Lgort}" />
+                                        <Text text="{oItemModel>Charg}" />
+                                        <Text text="{oItemModel>Hsdat}" />
+                                        <!-- <Input
+                                            value="{oItemModel>Labst}"
+                                            liveChange=".onLabstChange"
+                                        /> -->
+                                        <Text text="{oItemModel>Labst}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </f:content>
+                <f:footer>
+                    <OverflowToolbar
+                        id="_IDGenOverflowToolbar1"
+                        visible="true"
+                    >
+                        <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                        <Button
+                            id="_IDGenButton1"
+                            type="Accept"
+                            text="Confirm"
+                            press="onConfirm"
+                        />
+                        <Button
+                            id="_IDGenButton2"
+                            type="Reject"
+                            text="Cancel"
+                            press="onCancel"
+                        />
+                    </OverflowToolbar>
+                </f:footer>
+            </f:DynamicPage>
+        </f:midColumnPages>
+    </f:FlexibleColumnLayout>
+</mvc:View>

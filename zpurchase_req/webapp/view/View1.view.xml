@@ -1,0 +1,37 @@
+<mvc:View
+    controllerName="com.interplex.zpurchasereq.controller.View1"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+
+    <Page>
+        <content>
+            <!-- FlexBox to place Panel at top center -->
+            <FlexBox
+                direction="Column"
+                alignItems="Center"
+                justifyContent="Start"  
+                height="100%">
+                
+                <Panel
+                    headerText="Material Request Note"
+                    width="300px"
+                    class="sapUiMediumMargin">
+                    
+                    <FlexBox
+                        direction="Column"
+                        alignItems="Center"
+                        justifyContent="Center">
+                        
+                        <Button text="Create MRN" type="Emphasized" width="13rem" press="onCreateMrn"/>
+                        <Button text="MRN Goods Movement Transfer" type="Emphasized" press="onMrnGoods"/>
+                        
+                    </FlexBox>
+                </Panel>
+                
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>
